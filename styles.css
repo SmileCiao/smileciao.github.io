@@ -528,12 +528,37 @@ input::placeholder, textarea::placeholder { color: var(--color-faint); }
 .mistake-header { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .mistake-subject { padding: .15rem .5rem; color: var(--color-accent-deep); background: var(--color-accent-soft); border-radius: 3px; font-size: .68rem; }
 .mistake-header time { color: var(--color-faint); font-size: .68rem; }
-.mistake-status-btn { margin-left: auto; padding: .2rem .6rem; color: var(--color-muted); background: none; border: 1px solid var(--color-border); border-radius: 999px; font-size: .66rem; cursor: pointer; }
-.mistake-status-btn:hover { color: var(--color-accent-deep); border-color: var(--color-accent); }
+.mistake-status { margin-left: auto; padding: .15rem .6rem; color: var(--color-muted); border: 1px solid var(--color-border); border-radius: 999px; font-size: .66rem; }
+.mistake-due { padding: .15rem .5rem; color: var(--color-gold); border: 1px solid var(--color-gold-soft); border-radius: 999px; font-size: .66rem; }
 .mistake-question { margin-top: .6rem; font-size: var(--step-0); line-height: 1.7; }
 .mistake-reason, .mistake-answer { margin-top: .5rem; padding: .5rem .6rem; color: var(--color-muted); font-size: var(--step--1); line-height: 1.7; background: rgba(255, 255, 255, .02); border-radius: 4px; }
 .mistake-reason strong, .mistake-answer strong { display: block; margin-bottom: .15rem; color: var(--color-faint); font-size: .62rem; letter-spacing: .1em; }
 .mistake-answer { border: 1px dashed var(--color-line); }
+
+/* 今日复习（间隔重复） */
+.review-panel { border-color: var(--color-accent); }
+.review-queue { display: grid; gap: .8rem; margin-top: 1rem; }
+.review-card { padding: 1rem 1.1rem; background: rgba(255, 255, 255, .03); border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+.review-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.review-overdue { color: var(--color-gold); font-size: .68rem; }
+.review-question { margin-top: .6rem; font-size: var(--step-0); line-height: 1.7; }
+.review-reason { margin-top: .4rem; color: var(--color-muted); font-size: var(--step--1); line-height: 1.6; }
+.review-answer { margin-top: .6rem; padding: .6rem .7rem; color: var(--color-text); font-size: var(--step--1); line-height: 1.7; background: rgba(255, 255, 255, .04); border: 1px dashed var(--color-gold-soft); border-radius: 4px; }
+.review-controls { margin-top: .7rem; }
+.review-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .7rem; }
+.review-grade { padding: .55rem .4rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: none; color: var(--color-text); font-size: var(--step--1); font-weight: 600; cursor: pointer; transition: border-color var(--dur, .18s), background var(--dur, .18s); }
+.review-grade:hover { border-color: currentColor; }
+.grade-again { color: #e06b66; }
+.grade-again:hover { background: rgba(214, 69, 65, .14); }
+.grade-hard { color: var(--color-gold); }
+.grade-hard:hover { background: rgba(216, 169, 92, .14); }
+.grade-good { color: #6fb0e0; }
+.grade-good:hover { background: rgba(111, 176, 224, .14); }
+.grade-easy { color: #7fc08c; }
+.grade-easy:hover { background: rgba(95, 138, 106, .18); }
+@media (max-width: 520px) {
+  .review-actions { grid-template-columns: repeat(2, 1fr); }
+}
 
 /* 统计看板 */
 .dashboard { width: min(calc(100% - 3rem), var(--content)); margin: 0 auto; padding-bottom: 3rem; }

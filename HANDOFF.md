@@ -11,19 +11,23 @@
 我在维护一个个人学习手记网站，需要你接手后续开发。先了解现状：
 
 【项目】
-- 名字：reticentia 学习手记，纯静态站，无框架无构建
-- 托管：GitHub Pages，仓库 SmileCiao/smileciao.github.io，线上地址 https://smileciao.github.io/
-- 技术：原生 HTML/CSS/JS，数据只存浏览器 localStorage，无后端
+- 名字：reticentia 学习手记，无框架无构建
+- 托管：两套并行
+  - GitHub Pages（纯静态版）：仓库 SmileCiao/smileciao.github.io，地址 https://smileciao.github.io/
+  - WorkBuddy 域名（云同步版）：地址 https://study-journal-33396.app.workbuddy.host/（含登录 + 多设备同步）
+- 技术：原生 HTML/CSS/JS；数据默认存浏览器 localStorage，云同步版下可选登录后上云
 
 【页面结构】
 - index.html 欢迎页（welcome.css/welcome.js）：浅粉甜美风，二次元人物立绘，人物持杖手臂会随鼠标绕肘部 360° 旋转
 - gaokao.html 高考主页（styles.css，冷银黑红手稿风）+ 5 个子页：focus/scores/journal/mistakes/dashboard
 - coding.html / psychoanalysis.html / finance.html（minimal.css，白底黑字极简风）：各自有「学习计划 / 笔记 / 目标复盘」三栏
-- app.js：所有业务逻辑和 localStorage 读写
+- app.js：所有业务逻辑 + localStorage 读写 + 云同步触发点
+- cloud.js：云同步模块（邮箱登录 UI + 数据 push/pull/bootstrap），只在 *.app.workbuddy.host 域名下启用，其他域名自动降级为 no-op
 
 【我刚做完的】
 - 四个专题已相互独立（顶部交叉导航已删除，进一个专题看不到其他三个）
 - 非高考三个专题已换成极简风格
+- 已接入云同步：WorkBuddy 云服务 + 一张 journal_states 表（按「用户 × 专题」存整份 JSON 状态，RLS 按用户隔离），邮箱验证码登录，右下角云朵悬浮按钮为入口
 
 【约定】
 - 涉及股票/涨跌配色：涨=红，跌=绿（中国习惯）
@@ -32,7 +36,8 @@
 
 【待办/遗留】
 - assets/ref-flower.png 是无用参考图，可删
-- 数据都是本地的，没有同步/后端，后续可能想加
+- 高考错题本还没做「间隔重复」复习算法（当前只存题）
+- 成绩页还没做统计图表
 
 【注意】
 - 你没法直接读我的本地文件，需要我贴代码/上传文件给你；你给的代码我会自己落地到文件并验证

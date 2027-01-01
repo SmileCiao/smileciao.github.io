@@ -150,16 +150,22 @@ function normalizeState(raw) {
 
 function normalizeMistakes(raw) {
   if (!Array.isArray(raw)) return [];
-  return raw.filter((item) => item && isISODate(item.date)).map((item) => ({
-    id: String(item.id || makeId()),
-    subject: String(item.subject || "其他").slice(0, 20),
-    date: item.date,
-    question: String(item.question || "").slice(0, 500),
-    reason: String(item.reason || "").slice(0, 1000),
-    answer: String(item.answer || "").slice(0, 2000),
-    status: ["未掌握", "已重做", "已掌握"].includes(item.status) ? item.status : "未掌握",
-    createdAt: String(item.createdAt || "")
-  }));
+  return raw.filter((item) => item && isISODate(item.date)).map((item) => {
+    const legacyStatus = ["未掌握", "已重做", "已掌握"].includes(item.status) ? item.status : "未掌握";
+    // 间隔重复：迁移旧数据（无 review 按旧 status 迁移），并据此派生展示状态
+    const review = window.SRS ? SRS.normalizeReview(item.review, legacyStatus) : null;
+    return {
+      id: String(item.id || makeId()),
+      subject: String(item.subject || "其他").slice(0, 20),
+      date: item.date,
+      question: String(item.question || "").slice(0, 500),
+      reason: String(item.reason || "").slice(0, 1000),
+      answer: String(item.answer || "").slice(0, 2000),
+      status: review ? SRS.deriveStatus(review) : legacyStatus,
+      review,
+      createdAt: String(item.createdAt || "")
+    };
+  });
 }
 
 function normalizePlans(raw) {
@@ -562,6 +568,7 @@ function renderAll() {
   renderNotes();
   renderGoals();
   renderMistakes();
+  renderReviewQueue();
   renderTrackHeader();
   renderDashboard();
 }
@@ -885,10 +892,13 @@ function bindEvents() {
       state.mistakes.push({
         id: makeId(), subject, date, question,
         reason: $("mistake-reason").value.trim(), answer: $("mistake-answer").value.trim(),
-        status: $("mistake-status").value, createdAt: new Date().toISOString()
+        status: "未掌握",
+        review: window.SRS ? SRS.createInitialReview() : null,
+        createdAt: new Date().toISOString()
       });
       saveState();
       renderMistakes();
+      renderReviewQueue();
       $("mistake-question").value = ""; $("mistake-reason").value = ""; $("mistake-answer").value = "";
       $("mistake-error").textContent = "";
       showToast("错题已记录。 ");
@@ -897,20 +907,39 @@ function bindEvents() {
   const mistakeList = $("mistake-list");
   if (mistakeList) {
     mistakeList.addEventListener("click", (event) => {
-      const statusBtn = event.target.closest("[data-mistake-status]");
-      if (statusBtn) {
-        const mistake = state.mistakes.find((item) => item.id === statusBtn.dataset.mistakeStatus);
-        if (mistake) {
-          const order = ["未掌握", "已重做", "已掌握"];
-          mistake.status = order[(order.indexOf(mistake.status) + 1) % order.length];
-          saveState(); renderMistakes();
-        }
-        return;
-      }
       const del = event.target.closest("[data-delete-mistake]");
       if (del) {
         state.mistakes = state.mistakes.filter((item) => item.id !== del.dataset.deleteMistake);
-        saveState(); renderMistakes(); showToast("错题已删除。 ");
+        saveState(); renderMistakes(); renderReviewQueue(); showToast("错题已删除。 ");
+      }
+    });
+  }
+
+  /* 今日复习：显示正解 + 四档评分 */
+  const reviewQueue = $("review-queue");
+  if (reviewQueue) {
+    reviewQueue.addEventListener("click", (event) => {
+      const reveal = event.target.closest("[data-reveal-answer]");
+      if (reveal) {
+        const card = reveal.closest(".review-card");
+        if (card) {
+          const ans = card.querySelector(".review-answer");
+          const acts = card.querySelector(".review-actions");
+          if (ans) ans.hidden = false;
+          if (acts) acts.hidden = false;
+          reveal.remove();
+        }
+        return;
+      }
+      const grade = event.target.closest("[data-grade]");
+      if (grade) {
+        const mistake = state.mistakes.find((m) => m.id === grade.dataset.grade);
+        if (mistake && window.SRS) {
+          mistake.review = SRS.updateReview(mistake.review, grade.dataset.quality);
+          mistake.status = SRS.deriveStatus(mistake.review);
+          saveState(); renderMistakes(); renderReviewQueue();
+          showToast("已记录本次复习。 ");
+        }
       }
     });
   }
@@ -993,18 +1022,55 @@ function renderMistakes() {
   const mistakes = [...getMistakes()].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
   const empty = $("mistake-empty");
   if (empty) empty.hidden = mistakes.length > 0;
-  list.innerHTML = mistakes.map((item) => `
-    <article class="mistake-card" data-status="${item.status}">
+  list.innerHTML = mistakes.map((item) => {
+    const due = window.SRS && item.review ? SRS.dueLabel(item.review) : "";
+    return `
+    <article class="mistake-card" data-status="${escapeHTML(item.status)}">
       <div class="mistake-header">
         <span class="mistake-subject">${escapeHTML(item.subject)}</span>
         <time>${escapeHTML(item.date)}</time>
-        <button class="mistake-status-btn" type="button" data-mistake-status="${escapeHTML(item.id)}">${escapeHTML(item.status)}</button>
+        <span class="mistake-status">${escapeHTML(item.status)}</span>
+        ${due ? `<span class="mistake-due">${escapeHTML(due)}</span>` : ""}
       </div>
       <p class="mistake-question">${escapeHTML(item.question)}</p>
       ${item.reason ? `<p class="mistake-reason"><strong>错因</strong>${escapeHTML(item.reason)}</p>` : ""}
       ${item.answer ? `<p class="mistake-answer"><strong>正解</strong>${escapeHTML(item.answer)}</p>` : ""}
       <div class="record-actions"><button class="text-button delete-record" type="button" data-delete-mistake="${escapeHTML(item.id)}">删除</button></div>
-    </article>`).join("");
+    </article>`;
+  }).join("");
+}
+
+/* ===== 渲染：今日复习（间隔重复队列） ===== */
+function renderReviewQueue() {
+  const container = $("review-queue");
+  if (!container) return;
+  const due = window.SRS ? SRS.getDue(getMistakes()) : [];
+  const countEl = $("review-count");
+  if (countEl) countEl.textContent = String(due.length);
+  const empty = $("review-empty");
+  if (empty) empty.hidden = due.length > 0;
+  container.innerHTML = due.slice(0, 6).map((item) => {
+    const over = window.SRS ? SRS.dueLabel(item.review) : "";
+    return `
+    <article class="review-card">
+      <div class="review-head">
+        <span class="mistake-subject">${escapeHTML(item.subject)}</span>
+        <span class="review-overdue">${escapeHTML(over)}</span>
+      </div>
+      <p class="review-question">${escapeHTML(item.question)}</p>
+      ${item.reason ? `<p class="review-reason">错因：${escapeHTML(item.reason)}</p>` : ""}
+      <div class="review-answer" hidden>${item.answer ? escapeHTML(item.answer) : "（未填写正解）"}</div>
+      <div class="review-controls">
+        <button class="button button-quiet review-reveal" type="button" data-reveal-answer="${escapeHTML(item.id)}">显示正解</button>
+      </div>
+      <div class="review-actions" hidden>
+        <button class="review-grade grade-again" type="button" data-grade="${escapeHTML(item.id)}" data-quality="again">重来</button>
+        <button class="review-grade grade-hard" type="button" data-grade="${escapeHTML(item.id)}" data-quality="hard">困难</button>
+        <button class="review-grade grade-good" type="button" data-grade="${escapeHTML(item.id)}" data-quality="good">良好</button>
+        <button class="review-grade grade-easy" type="button" data-grade="${escapeHTML(item.id)}" data-quality="easy">简单</button>
+      </div>
+    </article>`;
+  }).join("") || "";
 }
 
 /* ===== 渲染：专题头部（非高考专题显示专题名） ===== */

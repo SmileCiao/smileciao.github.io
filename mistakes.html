@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
   <script defer src="./cloud.js"></script>
+  <script defer src="./spaced-repetition.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body data-page="mistakes" data-track="gaokao">
@@ -39,10 +40,19 @@
     <header class="page-head reveal">
       <p class="eyebrow"><span></span>MISTAKES · 错题本</p>
       <h1 class="page-title">错题本</h1>
-      <p class="page-intro">记下错的，才算真的会。点状态可循环切换「未掌握 → 已重做 → 已掌握」。</p>
+      <p class="page-intro">记下错的，才算真的会。每道错题按遗忘曲线自动安排复习，答得好间隔拉长、答错就重来。</p>
     </header>
 
     <section class="workspace mistakes-page" aria-label="错题本">
+      <section class="panel review-panel" aria-labelledby="review-title">
+        <div class="panel-header">
+          <div><p class="section-index">REVIEW</p><h2 id="review-title">今日复习</h2></div>
+          <span class="panel-aside">待复习 <strong id="review-count">0</strong> 道</span>
+        </div>
+        <p class="empty-state" id="review-empty">今天没有需要复习的错题，去下面记一道吧。</p>
+        <div class="review-queue" id="review-queue"></div>
+      </section>
+
       <section class="panel" aria-labelledby="mistake-form-title">
         <div class="panel-header">
           <div><p class="section-index">NEW</p><h2 id="mistake-form-title">记一道错题</h2></div>
@@ -57,9 +67,6 @@
           <textarea id="mistake-question" rows="3" maxlength="500" placeholder="题目 / 知识点" required></textarea>
           <textarea id="mistake-reason" rows="3" maxlength="1000" placeholder="错因（为什么错）"></textarea>
           <textarea id="mistake-answer" rows="3" maxlength="2000" placeholder="正确解法 / 思路"></textarea>
-          <select id="mistake-status" aria-label="掌握状态">
-            <option>未掌握</option><option>已重做</option><option>已掌握</option>
-          </select>
           <button class="button button-primary" type="submit">保存错题</button>
         </form>
         <p class="form-help" id="mistake-error" role="alert"></p>
