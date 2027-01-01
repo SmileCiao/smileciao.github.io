@@ -224,6 +224,8 @@ function saveState() {
   try {
     const key = CURRENT_TRACK.isMain ? STORAGE_KEY : trackKey(CURRENT_TRACK);
     localStorage.setItem(key, JSON.stringify(state));
+    // 云同步：登录后异步推送云端（未登录或非云端域名时为 no-op）
+    if (window.JCloud) JCloud.push(CURRENT_TRACK.key, state);
     return true;
   } catch (error) {
     console.warn("无法保存本地数据：", error);
@@ -1057,3 +1059,21 @@ function renderDashboard() {
 
 renderAll();
 if (PAGE === "focus") setInterval(renderTimer, 1000);
+
+/* ===== 云同步：登录后拉取/上传当前专题数据 ===== */
+if (window.JCloud) {
+  const applyRemote = (raw) => {
+    if (!raw || typeof raw !== "object") return;
+    state = CURRENT_TRACK.isMain ? normalizeState(raw) : normalizeTrackState(raw);
+    const key = CURRENT_TRACK.isMain ? STORAGE_KEY : trackKey(CURRENT_TRACK);
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch (error) { /* 忽略 */ }
+    renderAll();
+  };
+  // 云端数据回调（登录成功后由 cloud.js 触发）
+  window.__jcloudOnRemote = applyRemote;
+  // 本地数据上传回调（云端为空时的首次迁移）
+  window.__jcloudOnLocal = (track) => {
+    if (track === CURRENT_TRACK.key) JCloud.push(track, state);
+  };
+  JCloud.bootstrap(CURRENT_TRACK.key, state, applyRemote);
+}
