@@ -15,19 +15,44 @@
     <!-- 左侧：人物立绘（随入口悬停倾斜） -->
     <section class="guide-stage idle" id="guide-stage" aria-hidden="true">
       <div class="guide-glow"></div>
-      <img class="guide-img" id="guide-img" src="./assets/guide.png" alt="">
-      <svg class="guide-pointer" id="guide-pointer" viewBox="0 0 120 120" aria-hidden="true">
-        <defs>
-          <linearGradient id="pointer-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#e86a7e"/>
-            <stop offset="1" stop-color="#d64541"/>
-          </linearGradient>
-        </defs>
-        <!-- 从人物位置指向入口的箭头 -->
-        <path d="M10 60 C 40 55, 70 48, 96 40" fill="none" stroke="url(#pointer-grad)" stroke-width="4" stroke-linecap="round"/>
-        <path d="M96 40 L 84 36 L 90 48 Z" fill="#d64541"/>
-        <circle cx="10" cy="60" r="5" fill="#e86a7e" opacity=".8"/>
-      </svg>
+      <div class="guide-figure" id="guide-figure">
+        <img class="guide-img" id="guide-img" src="./assets/guide.png" alt="">
+        <!-- 木偶手臂（持杖，随光标摆动） -->
+        <img class="guide-arm" id="guide-arm" src="./assets/arm.png" alt="">
+        <!-- 木偶提线 -->
+        <svg class="puppet-lines" viewBox="0 0 848 1232" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g stroke="rgba(120,90,96,.45)" stroke-width="1.5" fill="none">
+            <line class="pl" x1="424" y1="6" x2="424" y2="128"/>
+            <line class="pl" x1="620" y1="6" x2="620" y2="430"/>
+            <line class="pl" x1="230" y1="6" x2="230" y2="440"/>
+          </g>
+          <g fill="rgba(200,120,130,.85)">
+            <circle cx="424" cy="128" r="5"/>
+            <circle cx="620" cy="430" r="5"/>
+            <circle cx="230" cy="440" r="5"/>
+          </g>
+          <g stroke="rgba(90,60,66,.55)" stroke-width="3" stroke-linecap="round">
+            <line x1="200" y1="6" x2="648" y2="6"/>
+          </g>
+        </svg>
+        <!-- 头发飘动层（风场位移） -->
+        <svg class="hair-layer" viewBox="0 0 848 1232" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <clipPath id="hair-clip">
+              <ellipse cx="400" cy="200" rx="260" ry="185"/>
+            </clipPath>
+            <filter id="hair-wave" x="-15%" y="-15%" width="130%" height="130%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.008 0.045" numOctaves="2" seed="3" result="noise">
+                <animate attributeName="baseFrequency" dur="3.4s" values="0.008 0.045;0.013 0.06;0.008 0.045" repeatCount="indefinite"/>
+              </feTurbulence>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+          </defs>
+          <g clip-path="url(#hair-clip)">
+            <image href="./assets/guide.png" width="848" height="1232" filter="url(#hair-wave)"/>
+          </g>
+        </svg>
+      </div>
     </section>
 
     <!-- 右侧：标题 + 四个入口 -->

@@ -59,7 +59,14 @@ p, h1, h2 { margin: 0; }
   filter: blur(6px);
   z-index: 0;
 }
+.guide-figure {
+  position: relative;
+  height: 100%;
+  z-index: 1;
+  transition: transform .5s var(--ease);
+}
 .guide-img {
+  display: block;
   position: relative;
   z-index: 1;
   height: 100%;
@@ -67,7 +74,6 @@ p, h1, h2 { margin: 0; }
   max-width: 100%;
   object-fit: contain;
   filter: drop-shadow(0 10px 30px rgba(190, 90, 110, .25));
-  transition: transform .5s var(--ease);
 }
 @keyframes guide-float {
   0%, 100% { transform: translateY(0); }
@@ -75,19 +81,33 @@ p, h1, h2 { margin: 0; }
 }
 .guide-stage.idle .guide-img { animation: guide-float 6s ease-in-out infinite; }
 
-/* 指示箭头：从人物指向入口 */
-.guide-pointer {
+/* ===== 木偶手臂（持杖，随光标摆动） ===== */
+.guide-arm {
   position: absolute;
-  z-index: 2;
-  width: 120px;
-  height: auto;
-  left: 50%;
-  top: 50%;
-  opacity: 0;
+  z-index: 3;
+  left: 75.47%;
+  top: 18.02%;
+  width: 14.27%;
+  height: 37.99%;
+  transform-origin: 29.75% 97.44%;
+  will-change: transform;
   pointer-events: none;
-  transform-origin: left center;
-  transition: opacity .3s var(--ease), transform .45s var(--ease);
-  filter: drop-shadow(0 2px 5px rgba(190, 90, 110, .4));
+  filter: drop-shadow(0 4px 10px rgba(190, 90, 110, .2));
+  transition: transform .14s ease-out;
+}
+/* 木偶提线（已隐藏） */
+.puppet-lines {
+  display: none;
+}
+
+/* ===== 头发飘动层（风场位移） ===== */
+.hair-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 /* ===== 右侧：标题 + 入口 ===== */
@@ -199,9 +219,9 @@ p, h1, h2 { margin: 0; }
   .welcome { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 1.25rem; }
   .guide-stage { height: 46vh; order: 2; }
   .welcome-panel { order: 1; }
-  .guide-pointer { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .guide-img, .guide-pointer, .portal-entry { animation: none !important; transition: none !important; }
+  .guide-figure, .guide-img, .guide-arm, .portal-entry { animation: none !important; transition: none !important; }
+  .hair-layer { display: none; }
 }

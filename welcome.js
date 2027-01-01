@@ -1,70 +1,38 @@
 "use strict";
 
-/* 欢迎页：人物随入口悬停倾斜 + 箭头指向对应入口 */
+/* 欢迎页：木偶人物 —— 持杖手臂随光标摆动 */
 
-const img = document.getElementById("guide-img");
-const pointer = document.getElementById("guide-pointer");
-const stage = document.getElementById("guide-stage");
-const entries = document.querySelectorAll(".portal-entry");
+const arm = document.getElementById("guide-arm");
 
-let hovered = null;
+// 手臂绕肘部 pivot 旋转，让杖顶朝鼠标方向摆动
+function followCursor(e) {
+  if (!arm) return;
 
-// 计算人物中心到目标入口的角度和距离
-function pointTo(target) {
-  hovered = target;
-  if (!img) return;
+  const rect = arm.getBoundingClientRect();
+  // pivot = 肘部（CSS transform-origin: 29.75% 97.44%）
+  const pivotX = rect.left + rect.width * 0.2975;
+  const pivotY = rect.top + rect.height * 0.9744;
 
-  if (!target) {
-    // 恢复默认：人物正立（恢复浮动动画），箭头隐藏
-    img.style.transform = "";
-    if (stage) stage.classList.add("idle");
-    if (pointer) pointer.style.opacity = "0";
-    return;
-  }
+  const dx = e.clientX - pivotX;
+  const dy = e.clientY - pivotY;
+  if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
 
-  if (stage) stage.classList.remove("idle");
-  const imgRect = img.getBoundingClientRect();
-  const imgCX = imgRect.left + imgRect.width / 2;
-  const imgCY = imgRect.top + imgRect.height / 2;
-  const rect = target.getBoundingClientRect();
-  const tx = rect.left + rect.width / 2;
-  const ty = rect.top + rect.height / 2;
+  // 杖顶默认方向：从肘部指向右上方（约 -81°）
+  const defaultAngle = Math.atan2(-451, 69);
+  const mouseAngle = Math.atan2(dy, dx);
 
-  const dx = tx - imgCX;
-  const dy = ty - imgCY;
-  const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+  let rot = (mouseAngle - defaultAngle) * (180 / Math.PI);
+  // 归一化到 (-180, 180]，避免跨过 ±180° 时方向反跳
+  rot = ((rot + 180) % 360 + 360) % 360 - 180;
+  // 以肘部为轴，允许更大摆动幅度，但不翻折
+  rot = Math.max(-360, Math.min(360, rot));
 
-  // 人物倾斜：向目标方向倾斜（范围限制在 ±8 度，微倾更自然）
-  // 目标在右侧则正倾，左侧则负倾；上下也微调
-  const tiltX = Math.max(-8, Math.min(8, dx / 40));
-  const tiltY = Math.max(-3, Math.min(3, dy / 80));
-  img.style.transform = `rotate(${tiltX.toFixed(1)}deg) translateY(${(-tiltY).toFixed(1)}px)`;
-
-  // 箭头：从人物中心指向目标
-  if (pointer) {
-    pointer.style.opacity = "1";
-    const dist = Math.sqrt(dx * dx + dy * dy);
-    // 箭头 SVG 原始指向右（0deg），旋转到目标角度
-    pointer.style.transform = `rotate(${angle.toFixed(1)}deg)`;
-    // 箭头起点放在人物中心偏目标一侧
-    const startOffset = 0.28; // 从人物中心向外偏移一点
-    const sx = imgCX + dx * startOffset / dist * 40;
-    const sy = imgCY + dy * startOffset / dist * 40;
-    // 箭头长度按距离缩放
-    const len = Math.max(60, Math.min(240, dist * 0.55));
-    pointer.style.width = len + "px";
-    // 用 left/top 定位箭头起点（相对 guide-stage）
-    const stageRect = stage.getBoundingClientRect();
-    pointer.style.left = (sx - stageRect.left) + "px";
-    pointer.style.top = (sy - stageRect.top) + "px";
-  }
+  arm.style.transform = `rotate(${rot.toFixed(2)}deg)`;
 }
 
-entries.forEach((entry) => {
-  entry.addEventListener("mouseenter", () => pointTo(entry));
-  entry.addEventListener("mouseleave", () => pointTo(null));
-  entry.addEventListener("focus", () => pointTo(entry));
-  entry.addEventListener("blur", () => pointTo(null));
-});
+document.addEventListener("mousemove", followCursor, { passive: true });
 
-window.addEventListener("resize", () => pointTo(hovered));
+// 鼠标离开窗口时，手臂回到默认位
+document.addEventListener("mouseleave", () => {
+  if (arm) arm.style.transform = "rotate(0deg)";
+});
