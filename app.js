@@ -211,7 +211,7 @@ function renderTimer() {
   $("timer-status").classList.toggle("running", running);
   $("timer-status").lastChild.textContent = running ? `正在专注 · ${state.timer.subject}` : elapsed > 0 ? "计时已暂停" : "准备开始";
   document.querySelectorAll(".subject-button").forEach((button) => { button.disabled = running; });
-  document.title = running ? `${time.hours}:${time.minutes}:${time.seconds} · 青空手记` : "青空手记 · 2028 高考备考";
+  document.title = running ? `${time.hours}:${time.minutes}:${time.seconds} · reticentia 的王国` : "reticentia 的王国 · 2028 高考备考";
 }
 
 function toggleTimer() {
@@ -429,12 +429,12 @@ function renderAll() {
 }
 
 function exportData() {
-  const payload = { ...state, exportedAt: new Date().toISOString(), app: "青空手记" };
+  const payload = { ...state, exportedAt: new Date().toISOString(), app: "reticentia 的王国" };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `青空手记-${toLocalISODate()}.json`;
+  link.download = `reticentia王国-${toLocalISODate()}.json`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -450,7 +450,7 @@ async function importData(event) {
     if (file.size > 5 * 1024 * 1024) throw new Error("备份文件超过 5MB，无法导入。 ");
     const raw = JSON.parse(await file.text());
     if (!raw || raw.version !== DATA_VERSION || !Array.isArray(raw.focusSessions) || !Array.isArray(raw.exams) || !Array.isArray(raw.journals)) {
-      throw new Error("这不是受支持的青空手记备份文件。 ");
+      throw new Error("这不是受支持的王国备份文件。 ");
     }
     if (!window.confirm("导入会替换当前浏览器中的全部专注、成绩和日记数据，且无法撤销。确定继续吗？")) return;
     state = normalizeState(raw);
