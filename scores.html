@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
 </head>
-<body data-page="scores">
+<body data-page="scores" data-track="gaokao">
   <a class="skip-link" href="#main">跳到主要内容</a>
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="watermark" aria-hidden="true">RETICENTIA</div>
@@ -26,11 +26,11 @@
       <span class="brand-seal" aria-hidden="true">R</span>
       <span class="brand-name">reticentia<small>FIELD NOTES · 2028</small></span>
     </a>
-    <nav class="site-nav" aria-label="页面导航">
-      <a href="./index.html">首页</a>
-      <a href="./focus.html">专注</a>
-      <a href="./scores.html" aria-current="page">成绩</a>
-      <a href="./journal.html">日记</a>
+    <nav class="track-nav" aria-label="专题切换">
+      <a href="./index.html" class="track-link active" aria-current="page">高考</a>
+      <a href="./coding.html" class="track-link">编程</a>
+      <a href="./psychoanalysis.html" class="track-link">精神分析</a>
+      <a href="./finance.html" class="track-link">金融学</a>
     </nav>
     <button class="button button-quiet header-action" id="open-data" type="button">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>

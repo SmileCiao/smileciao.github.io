@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
 </head>
-<body data-page="home">
+<body data-page="home" data-track="gaokao">
   <a class="skip-link" href="#main">跳到主要内容</a>
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="watermark" aria-hidden="true">RETICENTIA</div>
@@ -26,11 +26,11 @@
       <span class="brand-seal" aria-hidden="true">R</span>
       <span class="brand-name">reticentia<small>FIELD NOTES · 2028</small></span>
     </a>
-    <nav class="site-nav" aria-label="页面导航">
-      <a href="./index.html" aria-current="page">首页</a>
-      <a href="./focus.html">专注</a>
-      <a href="./scores.html">成绩</a>
-      <a href="./journal.html">日记</a>
+    <nav class="track-nav" aria-label="专题切换">
+      <a href="./index.html" class="track-link active" aria-current="page">高考</a>
+      <a href="./coding.html" class="track-link">编程</a>
+      <a href="./psychoanalysis.html" class="track-link">精神分析</a>
+      <a href="./finance.html" class="track-link">金融学</a>
     </nav>
     <button class="button button-quiet header-action" id="open-data" type="button">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>
@@ -51,9 +51,9 @@
         <div class="cloud cloud-two" aria-hidden="true"></div>
         <div class="countdown-card">
           <div class="tape" aria-hidden="true"></div>
-          <p class="countdown-kicker">COUNTDOWN</p>
-          <p class="countdown-label">距离 2028 年高考还有</p>
+          <p class="countdown-kicker">COUNTDOWN · 2028</p>
           <div class="countdown-number"><strong id="days-left">---</strong><span>天</span></div>
+          <p class="countdown-label">距离 2028 年高考</p>
           <div class="countdown-rule" aria-hidden="true"></div>
           <div class="today-line">
             <span id="today-text">正在读取日期</span>
@@ -82,6 +82,18 @@
           <span class="portal-index">03</span>
           <h2>日记</h2>
           <p>给每一天留一页。</p>
+          <span class="portal-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="portal-card reveal" href="./mistakes.html">
+          <span class="portal-index">04</span>
+          <h2>错题本</h2>
+          <p>记下错的，才算真的会。</p>
+          <span class="portal-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="portal-card reveal" href="./dashboard.html">
+          <span class="portal-index">05</span>
+          <h2>看板</h2>
+          <p>数字里看清节奏。</p>
           <span class="portal-arrow" aria-hidden="true">→</span>
         </a>
       </div>

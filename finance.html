@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="reticentia · 金融学学习记录">
+  <title>金融学 · reticentia</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body data-page="track" data-track="finance">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="watermark" aria-hidden="true">RETICENTIA</div>
+  <div class="diagonal" aria-hidden="true"></div>
+  <div class="fleur-bg" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-one" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-two" aria-hidden="true"></div>
+  <div class="sky-orb sky-orb-one" aria-hidden="true"></div>
+  <div class="sky-orb sky-orb-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="reticentia 首页">
+      <span class="brand-seal" aria-hidden="true">R</span>
+      <span class="brand-name">reticentia<small>FIELD NOTES · 2028</small></span>
+    </a>
+    <nav class="track-nav" aria-label="专题切换">
+      <a href="./index.html" class="track-link">高考</a>
+      <a href="./coding.html" class="track-link">编程</a>
+      <a href="./psychoanalysis.html" class="track-link">精神分析</a>
+      <a href="./finance.html" class="track-link active" aria-current="page">金融学</a>
+    </nav>
+    <button class="button button-quiet header-action" id="open-data" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>
+      数据管理
+    </button>
+  </header>
+
+  <main id="main">
+    <header class="page-head reveal">
+      <p class="eyebrow"><span></span><span id="track-sub">FINANCE · FIELD NOTES</span></p>
+      <h1 class="page-title" id="track-brand">金融学</h1>
+      <p class="page-intro">计划、笔记、复盘，给这门学科留一份自己的档案。</p>
+    </header>
+
+    <section class="track-workspace" aria-label="金融学学习记录">
+      <!-- 学习计划 / 待办 -->
+      <section class="panel" aria-labelledby="plan-title">
+        <div class="panel-header">
+          <div><p class="section-index">PLAN</p><h2 id="plan-title">学习计划</h2></div>
+          <span class="panel-aside">待办 <strong id="plan-open-count">0</strong> 项</span>
+        </div>
+        <form id="plan-form" class="inline-form">
+          <input id="plan-input" type="text" maxlength="300" placeholder="今天要做什么？">
+          <input id="plan-date" type="date" aria-label="日期">
+          <button class="button button-primary" type="submit">加入</button>
+        </form>
+        <p class="form-help" id="plan-error" role="alert"></p>
+        <p class="empty-state" id="plan-empty">还没有待办，先写一条。</p>
+        <ul class="plan-list" id="plan-list"></ul>
+      </section>
+
+      <!-- 笔记 / 记录 -->
+      <section class="panel" aria-labelledby="note-title">
+        <div class="panel-header">
+          <div><p class="section-index">NOTES</p><h2 id="note-title">笔记</h2></div>
+        </div>
+        <form id="note-form" class="stack-form">
+          <input id="note-title" type="text" maxlength="50" placeholder="标题（可选）">
+          <textarea id="note-content" rows="5" maxlength="5000" placeholder="记下想法、要点、踩过的坑……" required></textarea>
+          <button class="button button-primary" type="submit">保存笔记</button>
+        </form>
+        <p class="form-help" id="note-error" role="alert"></p>
+        <p class="empty-state" id="note-empty">还没有笔记。</p>
+        <div class="note-list" id="note-list"></div>
+      </section>
+
+      <!-- 目标与复盘 -->
+      <section class="panel" aria-labelledby="goal-title">
+        <div class="panel-header">
+          <div><p class="section-index">GOALS</p><h2 id="goal-title">目标与复盘</h2></div>
+        </div>
+        <form id="goal-form" class="stack-form">
+          <input id="goal-title" type="text" maxlength="100" placeholder="一个目标，例如：读完某本书 / 做完某个项目" required>
+          <input id="goal-deadline" type="date" aria-label="截止日期">
+          <textarea id="goal-review" rows="3" maxlength="2000" placeholder="复盘（可选，随时补）"></textarea>
+          <button class="button button-primary" type="submit">记录目标</button>
+        </form>
+        <p class="form-help" id="goal-error" role="alert"></p>
+        <p class="empty-state" id="goal-empty">还没有目标。</p>
+        <ul class="goal-list" id="goal-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-message"><span class="brand-seal small" aria-hidden="true">R</span><p>写实一点，记久一点。</p></div>
+    <p class="storage-notice">当前专题的数据仅保存在此浏览器中，不会上传。请定期通过「数据管理」导出备份。</p>
+    <p class="footer-meta">RETICENTIA · FIELD NOTES · FOR 2028</p>
+  </footer>
+
+  <dialog id="data-dialog" class="dialog">
+    <header class="dialog-header"><div><p class="section-index">YOUR DATA</p><h2>数据管理</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
+    <div class="privacy-note"><strong>只保存在当前浏览器</strong><p>网站没有服务器数据库，也不会上传你的内容。清理浏览器数据前，请先导出备份。</p></div>
+    <div class="data-stats" id="data-stats"></div>
+    <div class="data-actions">
+      <button class="button button-primary" id="export-data" type="button">导出全部数据</button>
+      <label class="button button-secondary file-button">导入备份<input id="import-data" type="file" accept="application/json,.json"></label>
+    </div>
+    <p class="form-help">导入会替换当前专题中的全部数据，导入前会先请求确认。</p>
+    <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">完成</button></footer>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
