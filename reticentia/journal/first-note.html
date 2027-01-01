@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101216">
+  <meta name="description" content="从六个栏目到两张页面。记一次个人站设计取舍，以及一个让人回到原处的页内链接。">
+  <title>为什么先做两页？ · RETICENTIA</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="wrap masthead">
+    <a class="brand" href="../index.html" aria-label="RETICENTIA 首页">R<span>.</span></a>
+    <a class="back" href="../index.html#journal"><span aria-hidden="true">←</span>返回首页手记区</a>
+  </header>
+
+  <main class="wrap" id="main">
+    <article class="note">
+      <header>
+        <p class="meta" lang="en">Journal <span>/</span> 01</p>
+        <h1>为什么先做两页？</h1>
+        <time datetime="2027-01-02">2027.01.02</time>
+      </header>
+      <p>这个网站还没写出第一篇文章的时候，我已经想好了六个栏目。主页、关于、项目、手记、学习、知识库。光是把它们排成一行，就有种已经做完一半的错觉。</p>
+      <p>接着我试着给每个栏目写一句介绍。写到「学习」时，我发现自己刚刚在「手记」下面写过差不多的话。要是我明天弄懂了一个函数，应该把它放在哪一边？</p>
+      <h2>从一个动作开始</h2>
+      <p>我换了个问题。一个人第一次打开这里，最先想点的是什么？</p>
+      <p>我希望他能直接读到一篇东西。于是这篇文章有了单独的一页，项目和自我介绍留在首页。现在从站名下方点一下，就能看到这句话。</p>
+      <h2>回去也是个小问题</h2>
+      <p>最初我想，文末放个回首页的链接就够了。可如果读者从首页中间的手记列表进来，回去时又得从头往下翻。</p>
+      <p>解决办法很短。在首页给手记区取一个名字 <code>id="journal"</code>，再把链接写成 <code>../index.html#journal</code>。前一段找到首页，井号后面的名字让浏览器找到那一节。</p>
+      <p>我喜欢这个细节。以后这里就算有了几十篇文章，读完一篇，还是可以一步回到挑选下一篇的地方。</p>
+      <p>等第二篇写完，我再来回答那个问题。说不定到那时，我就知道「学习」需不需要单独的一栏了。</p>
+      <footer>
+        <a class="read" href="../index.html#journal"><span aria-hidden="true">←</span>返回首页手记区</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="wrap foot">
+    <small lang="en">© 2027 RETICENTIA</small>
+    <a href="#top">回到顶部<span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

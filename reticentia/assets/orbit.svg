@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 364" fill="none">
+  <g stroke-width="1.07">
+    <ellipse rx="194" ry="64" stroke="#666d7a" transform="translate(171.00 186.00) rotate(-50.00)"/>
+    <ellipse rx="194" ry="64" stroke="#6c727e" transform="translate(174.12 185.52) rotate(-46.04)"/>
+    <ellipse rx="194" ry="64" stroke="#717782" transform="translate(177.24 185.04) rotate(-42.08)"/>
+    <ellipse rx="194" ry="64" stroke="#777c86" transform="translate(180.36 184.56) rotate(-38.12)"/>
+    <ellipse rx="194" ry="64" stroke="#7c818a" transform="translate(183.48 184.08) rotate(-34.16)"/>
+    <ellipse rx="194" ry="64" stroke="#82868f" transform="translate(186.60 183.60) rotate(-30.20)"/>
+    <ellipse rx="194" ry="64" stroke="#878b93" transform="translate(189.72 183.12) rotate(-26.24)"/>
+    <ellipse rx="194" ry="64" stroke="#8d9197" transform="translate(192.84 182.64) rotate(-22.28)"/>
+    <ellipse rx="194" ry="64" stroke="#92969b" transform="translate(195.96 182.16) rotate(-18.32)"/>
+    <ellipse rx="194" ry="64" stroke="#989b9f" transform="translate(199.08 181.68) rotate(-14.36)"/>
+    <ellipse rx="194" ry="64" stroke="#9ea0a3" transform="translate(202.20 181.20) rotate(-10.40)"/>
+    <ellipse rx="194" ry="64" stroke="#a3a5a7" transform="translate(205.32 180.72) rotate(-6.44)"/>
+    <ellipse rx="194" ry="64" stroke="#a9aaab" transform="translate(208.44 180.24) rotate(-2.48)"/>
+    <ellipse rx="194" ry="64" stroke="#aeafb0" transform="translate(211.56 179.76) rotate(1.48)"/>
+    <ellipse rx="194" ry="64" stroke="#b4b4b4" transform="translate(214.68 179.28) rotate(5.44)"/>
+    <ellipse rx="194" ry="64" stroke="#b9b9b8" transform="translate(217.80 178.80) rotate(9.40)"/>
+    <ellipse rx="194" ry="64" stroke="#bfbebc" transform="translate(220.92 178.32) rotate(13.36)"/>
+    <ellipse rx="194" ry="64" stroke="#c5c3c0" transform="translate(224.04 177.84) rotate(17.32)"/>
+    <ellipse rx="194" ry="64" stroke="#cac8c4" transform="translate(227.16 177.36) rotate(21.28)"/>
+    <ellipse rx="194" ry="64" stroke="#d0cec8" transform="translate(230.28 176.88) rotate(25.24)"/>
+    <ellipse rx="194" ry="64" stroke="#d5d3cc" transform="translate(233.40 176.40) rotate(29.20)"/>
+    <ellipse rx="194" ry="64" stroke="#dbd8d1" transform="translate(236.52 175.92) rotate(33.16)"/>
+    <ellipse rx="194" ry="64" stroke="#e0ddd5" transform="translate(239.64 175.44) rotate(37.12)"/>
+    <ellipse rx="194" ry="64" stroke="#e6e2d9" transform="translate(242.76 174.96) rotate(41.08)"/>
+    <ellipse rx="194" ry="64" stroke="#ebe7dd" transform="translate(245.88 174.48) rotate(45.04)"/>
+    <ellipse rx="194" ry="64" stroke="#f1ece1" transform="translate(249.00 174.00) rotate(49.00)"/>
+  </g>
+  <circle cx="350" cy="64" r="18" fill="#ff795e"/>
+</svg>
