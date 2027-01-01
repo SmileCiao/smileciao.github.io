@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="reticentia · 专注计时：记录每一次专注，为 2028 高考积累足迹。">
+  <title>专注 · reticentia</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body data-page="focus">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="watermark" aria-hidden="true">RETICENTIA</div>
+  <div class="diagonal" aria-hidden="true"></div>
+  <div class="fleur-bg" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-one" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-two" aria-hidden="true"></div>
+  <div class="sky-orb sky-orb-one" aria-hidden="true"></div>
+  <div class="sky-orb sky-orb-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="reticentia 首页">
+      <span class="brand-seal" aria-hidden="true">R</span>
+      <span class="brand-name">reticentia<small>FIELD NOTES · 2028</small></span>
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="./index.html">首页</a>
+      <a href="./focus.html" aria-current="page">专注</a>
+      <a href="./scores.html">成绩</a>
+      <a href="./journal.html">日记</a>
+    </nav>
+    <button class="button button-quiet header-action" id="open-data" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>
+      数据管理
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="page-head reveal">
+      <p class="section-index">FOCUS</p>
+      <h1 class="page-title">专注计时</h1>
+      <p class="page-intro">只做一件事，做完再走。</p>
+    </section>
+
+    <section class="workspace focus-page" aria-label="专注工作台">
+      <article class="panel focus-panel reveal" aria-labelledby="focus-title">
+        <header class="panel-header">
+          <div>
+            <p class="section-index">01 / FOCUS</p>
+            <h2 id="focus-title">本次专注</h2>
+          </div>
+          <button class="button button-quiet" id="manual-focus" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            补记时长
+          </button>
+        </header>
+
+        <div class="focus-layout">
+          <div class="timer-column">
+            <p class="timer-status" id="timer-status"><span></span>准备开始</p>
+            <div class="timer" role="timer" aria-label="本次专注时长">
+              <span id="timer-hours">00</span><i>:</i><span id="timer-minutes">00</span><i>:</i><span id="timer-seconds">00</span>
+            </div>
+            <p class="timer-caption">小时　　分钟　　秒</p>
+          </div>
+
+          <div class="subject-column">
+            <p class="field-label" id="subject-label">选择本次科目</p>
+            <div class="subject-picker" id="subject-picker" role="group" aria-labelledby="subject-label"></div>
+          </div>
+        </div>
+
+        <div class="timer-actions">
+          <button class="button button-primary" id="timer-toggle" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></svg>
+            <span>开始专注</span>
+          </button>
+          <button class="button button-secondary" id="timer-finish" type="button" disabled>结束并记录</button>
+          <button class="text-button" id="timer-reset" type="button" disabled>清零</button>
+        </div>
+
+        <footer class="focus-summary">
+          <div><span>今日专注</span><strong id="today-minutes">0 <small>分钟</small></strong></div>
+          <div><span>今日次数</span><strong id="today-sessions">0 <small>次</small></strong></div>
+          <p>计时会保存在本机，刷新页面也不会丢失。</p>
+        </footer>
+      </article>
+
+      <article class="panel heatmap-panel reveal" aria-labelledby="heatmap-title">
+        <header class="panel-header">
+          <div>
+            <p class="section-index">02 / FOOTPRINT</p>
+            <h2 id="heatmap-title">学习足迹</h2>
+          </div>
+          <span class="panel-aside">近 25 周</span>
+        </header>
+        <div class="heatmap-scroll" tabindex="0" aria-label="学习足迹图，可横向滚动">
+          <div class="heatmap-months" id="heatmap-months" aria-hidden="true"></div>
+          <div class="heatmap-main">
+            <div class="weekday-labels" aria-hidden="true"><span>周一</span><span>周三</span><span>周五</span><span>周日</span></div>
+            <div class="heatmap-grid" id="heatmap-grid" role="img" aria-label="近 25 周每天的学习时长热力图"></div>
+          </div>
+        </div>
+        <div class="heatmap-summary">
+          <p>累计 <strong id="total-minutes">0</strong> 分钟<span></span>已学习 <strong id="total-days">0</strong> 天</p>
+          <div class="heatmap-legend" aria-label="颜色越深表示学习时间越长">少<span data-level="0"></span><span data-level="1"></span><span data-level="2"></span><span data-level="3"></span><span data-level="4"></span>多</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-message"><span class="brand-seal small" aria-hidden="true">R</span><p>写实一点，记久一点。</p></div>
+    <p class="storage-notice">当前版本的数据仅保存在此浏览器中，不会上传。请定期通过「数据管理」导出备份。</p>
+    <p class="footer-meta">RETICENTIA · FIELD NOTES · FOR 2028</p>
+  </footer>
+
+  <dialog id="manual-dialog" class="dialog">
+    <form id="manual-form" method="dialog">
+      <header class="dialog-header"><div><p class="section-index">FOCUS NOTE</p><h2>补记专注时长</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
+      <div class="form-grid">
+        <label>科目<select id="manual-subject" required></select></label>
+        <label>日期<input id="manual-date" type="date" required></label>
+        <label>时长（分钟）<input id="manual-minutes" type="number" min="1" max="600" step="1" placeholder="例如 45" required></label>
+        <label>备注（可选）<input id="manual-note" type="text" maxlength="80" placeholder="例如：函数专题"></label>
+      </div>
+      <p class="form-error" id="manual-error" role="alert"></p>
+      <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">取消</button><button class="button button-primary" type="submit">保存记录</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="data-dialog" class="dialog">
+    <header class="dialog-header"><div><p class="section-index">YOUR DATA</p><h2>数据管理</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
+    <div class="privacy-note"><strong>只保存在当前浏览器</strong><p>网站没有服务器数据库，也不会上传你的成绩和日记。清理浏览器数据前，请先导出备份。</p></div>
+    <div class="data-stats" id="data-stats"></div>
+    <div class="data-actions">
+      <button class="button button-primary" id="export-data" type="button">导出全部数据</button>
+      <label class="button button-secondary file-button">导入备份<input id="import-data" type="file" accept="application/json,.json"></label>
+    </div>
+    <p class="form-help">导入会替换当前浏览器中的全部备考数据，导入前会先请求确认。</p>
+    <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">完成</button></footer>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

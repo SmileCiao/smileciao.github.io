@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="reticentia · 考试成绩：记录每次考试的分数，校准方向。">
+  <title>成绩 · reticentia</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body data-page="scores">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="watermark" aria-hidden="true">RETICENTIA</div>
+  <div class="diagonal" aria-hidden="true"></div>
+  <div class="fleur-bg" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-one" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-two" aria-hidden="true"></div>
+  <div class="sky-orb sky-orb-one" aria-hidden="true"></div>
+  <div class="sky-orb sky-orb-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="reticentia 首页">
+      <span class="brand-seal" aria-hidden="true">R</span>
+      <span class="brand-name">reticentia<small>FIELD NOTES · 2028</small></span>
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="./index.html">首页</a>
+      <a href="./focus.html">专注</a>
+      <a href="./scores.html" aria-current="page">成绩</a>
+      <a href="./journal.html">日记</a>
+    </nav>
+    <button class="button button-quiet header-action" id="open-data" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>
+      数据管理
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="page-head reveal">
+      <p class="section-index">MILESTONES</p>
+      <h1 class="page-title">考试成绩</h1>
+      <p class="page-intro">分数不是结论，只是用来校准方向的坐标。</p>
+    </section>
+
+    <section class="workspace scores-page" aria-label="考试成绩列表">
+      <article class="panel scores-panel reveal" aria-labelledby="scores-title">
+        <header class="panel-header">
+          <div>
+            <p class="section-index">03 / MILESTONES</p>
+            <h2 id="scores-title">全部考试</h2>
+          </div>
+          <button class="button button-primary" id="add-exam" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            记录成绩
+          </button>
+        </header>
+        <div class="empty-state" id="exam-empty">
+          <div class="empty-illustration" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3>记录每一次考试的分数</h3>
+          <p>分数不是结论，只是用来校准方向的坐标。</p>
+        </div>
+        <div class="record-list" id="exam-preview"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-message"><span class="brand-seal small" aria-hidden="true">R</span><p>写实一点，记久一点。</p></div>
+    <p class="storage-notice">当前版本的数据仅保存在此浏览器中，不会上传。请定期通过「数据管理」导出备份。</p>
+    <p class="footer-meta">RETICENTIA · FIELD NOTES · FOR 2028</p>
+  </footer>
+
+  <dialog id="exam-dialog" class="dialog dialog-wide">
+    <form id="exam-form" method="dialog">
+      <header class="dialog-header"><div><p class="section-index">NEW MILESTONE</p><h2>记录考试成绩</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
+      <div class="form-grid two-columns">
+        <label>考试名称<input id="exam-name" type="text" maxlength="50" placeholder="例如：高三上学期期末考" required></label>
+        <label>考试日期<input id="exam-date" type="date" required></label>
+      </div>
+      <div class="score-heading"><span>科目成绩</span><button class="text-button" id="add-score-row" type="button">＋ 添加科目</button></div>
+      <div class="score-rows" id="score-rows"></div>
+      <p class="form-help">至少填写一科。单科满分可以自行设置，未考试的科目无需添加。</p>
+      <p class="form-error" id="exam-error" role="alert"></p>
+      <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">取消</button><button class="button button-primary" type="submit">保存成绩</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="data-dialog" class="dialog">
+    <header class="dialog-header"><div><p class="section-index">YOUR DATA</p><h2>数据管理</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
+    <div class="privacy-note"><strong>只保存在当前浏览器</strong><p>网站没有服务器数据库，也不会上传你的成绩和日记。清理浏览器数据前，请先导出备份。</p></div>
+    <div class="data-stats" id="data-stats"></div>
+    <div class="data-actions">
+      <button class="button button-primary" id="export-data" type="button">导出全部数据</button>
+      <label class="button button-secondary file-button">导入备份<input id="import-data" type="file" accept="application/json,.json"></label>
+    </div>
+    <p class="form-help">导入会替换当前浏览器中的全部备考数据，导入前会先请求确认。</p>
+    <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">完成</button></footer>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

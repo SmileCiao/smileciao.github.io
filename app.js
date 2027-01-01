@@ -6,6 +6,7 @@ const SUBJECTS = ["数学", "语文", "英语", "物理", "化学", "生物", "�
 const EXAM_DAY = new Date(2028, 5, 7);
 const JOURNEY_START = new Date(2027, 0, 2);
 const $ = (id) => document.getElementById(id);
+const PAGE = document.body.dataset.page || "home";
 let toastTimer = null;
 let state = loadState();
 
@@ -127,6 +128,7 @@ function escapeHTML(value) {
 
 function showToast(message) {
   const toast = $("toast");
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
@@ -135,7 +137,7 @@ function showToast(message) {
 
 function openDialog(id) {
   const dialog = $(id);
-  if (!dialog.open) dialog.showModal();
+  if (dialog && !dialog.open) dialog.showModal();
 }
 
 function closeDialog(dialog) {
@@ -151,15 +153,19 @@ function renderDate() {
   const today = startOfDay();
   const daysLeft = Math.max(0, Math.ceil((EXAM_DAY - today) / 86400000));
   const journeyDay = Math.max(1, Math.floor((today - startOfDay(JOURNEY_START)) / 86400000) + 1);
-  $("days-left").textContent = String(daysLeft);
-  $("today-text").textContent = new Intl.DateTimeFormat("zh-CN", {
+  const daysLeftEl = $("days-left");
+  const todayTextEl = $("today-text");
+  const journeyDayEl = $("journey-day");
+  if (daysLeftEl) daysLeftEl.textContent = String(daysLeft);
+  if (todayTextEl) todayTextEl.textContent = new Intl.DateTimeFormat("zh-CN", {
     year: "numeric", month: "2-digit", day: "2-digit", weekday: "long"
   }).format(today).replaceAll("/", ".");
-  $("journey-day").textContent = `DAY ${String(journeyDay).padStart(3, "0")}`;
+  if (journeyDayEl) journeyDayEl.textContent = `DAY ${String(journeyDay).padStart(3, "0")}`;
 }
 
 function renderSubjects() {
   const picker = $("subject-picker");
+  if (!picker) return;
   picker.replaceChildren();
   SUBJECTS.forEach((subject) => {
     const button = document.createElement("button");
@@ -179,6 +185,7 @@ function renderSubjects() {
   });
 
   const select = $("manual-subject");
+  if (!select) return;
   select.replaceChildren();
   SUBJECTS.forEach((subject) => select.add(new Option(subject, subject)));
   select.value = state.timer.subject;
@@ -199,10 +206,12 @@ function splitTime(milliseconds) {
 }
 
 function renderTimer() {
+  const timerHours = $("timer-hours");
+  if (!timerHours) return;
   const elapsed = currentTimerElapsed();
   const time = splitTime(elapsed);
   const running = Boolean(state.timer.startedAt);
-  $("timer-hours").textContent = time.hours;
+  timerHours.textContent = time.hours;
   $("timer-minutes").textContent = time.minutes;
   $("timer-seconds").textContent = time.seconds;
   $("timer-toggle").querySelector("span").textContent = running ? "暂停计时" : elapsed > 0 ? "继续专注" : "开始专注";
@@ -262,11 +271,15 @@ function renderFocusStats() {
   const today = toLocalISODate();
   const todaySessions = state.focusSessions.filter((item) => item.date === today);
   const todaySeconds = todaySessions.reduce((sum, item) => sum + item.seconds, 0);
-  $("today-minutes").innerHTML = `${Math.floor(todaySeconds / 60)} <small>分钟</small>`;
-  $("today-sessions").innerHTML = `${todaySessions.length} <small>次</small>`;
+  const todayMinutesEl = $("today-minutes");
+  const todaySessionsEl = $("today-sessions");
+  if (todayMinutesEl) todayMinutesEl.innerHTML = `${Math.floor(todaySeconds / 60)} <small>分钟</small>`;
+  if (todaySessionsEl) todaySessionsEl.innerHTML = `${todaySessions.length} <small>次</small>`;
   const totalSeconds = state.focusSessions.reduce((sum, item) => sum + item.seconds, 0);
-  $("total-minutes").textContent = String(Math.floor(totalSeconds / 60));
-  $("total-days").textContent = String(new Set(state.focusSessions.map((item) => item.date)).size);
+  const totalMinutesEl = $("total-minutes");
+  const totalDaysEl = $("total-days");
+  if (totalMinutesEl) totalMinutesEl.textContent = String(Math.floor(totalSeconds / 60));
+  if (totalDaysEl) totalDaysEl.textContent = String(new Set(state.focusSessions.map((item) => item.date)).size);
 }
 
 function heatLevel(minutes) {
@@ -278,21 +291,22 @@ function heatLevel(minutes) {
 }
 
 function renderHeatmap() {
+  const grid = $("heatmap-grid");
+  if (!grid) return;
   const totals = new Map();
   state.focusSessions.forEach((item) => totals.set(item.date, (totals.get(item.date) || 0) + item.seconds / 60));
   const today = startOfDay();
   const mondayOffset = (today.getDay() + 6) % 7;
   const currentMonday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - mondayOffset);
   const firstMonday = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), currentMonday.getDate() - 24 * 7);
-  const grid = $("heatmap-grid");
   const months = $("heatmap-months");
   grid.replaceChildren();
-  months.replaceChildren();
+  if (months) months.replaceChildren();
 
   for (let week = 0; week < 25; week += 1) {
     const monday = new Date(firstMonday.getFullYear(), firstMonday.getMonth(), firstMonday.getDate() + week * 7);
     const previousMonday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() - 7);
-    if (week === 0 || monday.getMonth() !== previousMonday.getMonth()) {
+    if ((week === 0 || monday.getMonth() !== previousMonday.getMonth()) && months) {
       const label = document.createElement("span");
       label.textContent = `${monday.getMonth() + 1}月`;
       label.style.gridColumn = `${week + 1} / span 3`;
@@ -336,17 +350,13 @@ function examCard(exam, deletable = false) {
 }
 
 function renderExams() {
+  const preview = $("exam-preview");
+  if (!preview) return;
   const exams = sortedExams();
-  $("exam-empty").hidden = exams.length > 0;
-  $("exam-preview").innerHTML = exams.slice(0, 2).map((exam) => examCard(exam)).join("");
-  $("view-exams").disabled = false;
-}
-
-function renderExamList() {
-  const exams = sortedExams();
-  $("exam-list").innerHTML = exams.length
-    ? exams.map((exam) => examCard(exam, true)).join("")
-    : '<div class="empty-state"><p>还没有成绩记录，先记下第一次。</p></div>';
+  const empty = $("exam-empty");
+  if (empty) empty.hidden = exams.length > 0;
+  // 成绩页显示全部，首页不显示成绩列表（首页已无成绩模块）
+  preview.innerHTML = exams.map((exam) => examCard(exam, PAGE === "scores")).join("");
 }
 
 function addScoreRow(subject = "数学") {
@@ -390,31 +400,29 @@ function addScoreRow(subject = "数学") {
   return row;
 }
 
-function journalCard(entry, full = false, deletable = false) {
+function journalCard(entry, deletable = false) {
   const title = entry.title || `${formatShortDate(entry.date)}的一页`;
   return `<article class="journal-card">
     <span class="journal-weather">${escapeHTML(entry.mood)} · <time datetime="${entry.date}">${escapeHTML(entry.date)}</time></span>
     <h3>${escapeHTML(title)}</h3>
-    <p class="${full ? "full-journal-content" : ""}">${escapeHTML(entry.content)}</p>
+    <p>${escapeHTML(entry.content)}</p>
     ${deletable ? `<div class="record-actions"><button class="text-button delete-record" type="button" data-delete-journal="${escapeHTML(entry.id)}">删除这页日记</button></div>` : ""}
   </article>`;
 }
 
 function renderJournals() {
+  const preview = $("journal-preview");
+  if (!preview) return;
   const journals = sortedJournals();
-  $("journal-empty").hidden = journals.length > 0;
-  $("journal-preview").innerHTML = journals.slice(0, 2).map((entry) => journalCard(entry)).join("");
-}
-
-function renderJournalList() {
-  const journals = sortedJournals();
-  $("journal-list").innerHTML = journals.length
-    ? journals.map((entry) => journalCard(entry, true, true)).join("")
-    : '<div class="empty-state"><p>还没有日记，今天就是第一页。</p></div>';
+  const empty = $("journal-empty");
+  if (empty) empty.hidden = journals.length > 0;
+  preview.innerHTML = journals.map((entry) => journalCard(entry, PAGE === "journal")).join("");
 }
 
 function renderDataStats() {
-  $("data-stats").innerHTML = `<div><strong>${state.focusSessions.length}</strong><span>专注记录</span></div><div><strong>${state.exams.length}</strong><span>考试记录</span></div><div><strong>${state.journals.length}</strong><span>备考日记</span></div>`;
+  const stats = $("data-stats");
+  if (!stats) return;
+  stats.innerHTML = `<div><strong>${state.focusSessions.length}</strong><span>专注记录</span></div><div><strong>${state.exams.length}</strong><span>考试记录</span></div><div><strong>${state.journals.length}</strong><span>备考日记</span></div>`;
 }
 
 function renderAll() {
@@ -434,7 +442,7 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `reticentia王国-${toLocalISODate()}.json`;
+  link.download = `reticentia-${toLocalISODate()}.json`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -480,136 +488,163 @@ function bindDialogs() {
 }
 
 function bindEvents() {
-  $("timer-toggle").addEventListener("click", toggleTimer);
-  $("timer-finish").addEventListener("click", finishTimer);
-  $("timer-reset").addEventListener("click", resetTimer);
+  const timerToggle = $("timer-toggle");
+  if (timerToggle) timerToggle.addEventListener("click", toggleTimer);
+  const timerFinish = $("timer-finish");
+  if (timerFinish) timerFinish.addEventListener("click", finishTimer);
+  const timerReset = $("timer-reset");
+  if (timerReset) timerReset.addEventListener("click", resetTimer);
 
-  $("manual-focus").addEventListener("click", () => {
-    $("manual-form").reset();
-    $("manual-date").value = toLocalISODate();
-    $("manual-date").max = toLocalISODate();
-    $("manual-subject").value = state.timer.subject;
-    $("manual-error").textContent = "";
-    openDialog("manual-dialog");
-  });
-
-  $("manual-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const date = $("manual-date").value;
-    const minutes = Number($("manual-minutes").value);
-    if (!isISODate(date) || date > toLocalISODate()) {
-      $("manual-error").textContent = "请选择有效且不晚于今天的日期。";
-      return;
-    }
-    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 600) {
-      $("manual-error").textContent = "补记时长需为 1 至 600 分钟的整数。";
-      return;
-    }
-    state.focusSessions.push({
-      id: makeId(), subject: $("manual-subject").value, seconds: minutes * 60, date,
-      note: $("manual-note").value.trim(), source: "manual", createdAt: new Date().toISOString()
+  const manualFocus = $("manual-focus");
+  if (manualFocus) {
+    manualFocus.addEventListener("click", () => {
+      $("manual-form").reset();
+      $("manual-date").value = toLocalISODate();
+      $("manual-date").max = toLocalISODate();
+      $("manual-subject").value = state.timer.subject;
+      $("manual-error").textContent = "";
+      openDialog("manual-dialog");
     });
-    saveState();
-    renderAll();
-    closeDialog($("manual-dialog"));
-    showToast(`已补记 ${minutes} 分钟专注。`);
-  });
+  }
 
-  $("add-exam").addEventListener("click", () => {
-    $("exam-form").reset();
-    $("exam-date").value = toLocalISODate();
-    $("exam-date").max = toLocalISODate();
-    $("score-rows").replaceChildren();
-    addScoreRow();
-    $("exam-error").textContent = "";
-    openDialog("exam-dialog");
-  });
-  $("add-score-row").addEventListener("click", () => addScoreRow());
-
-  $("exam-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = $("exam-name").value.trim();
-    const date = $("exam-date").value;
-    const scores = [];
-    document.querySelectorAll(".score-row").forEach((row) => {
-      const [select, scoreInput, fullInput] = row.querySelectorAll("select, input");
-      if (scoreInput.value === "") return;
-      scores.push({ subject: select.value, score: Number(scoreInput.value), full: Number(fullInput.value) });
+  const manualForm = $("manual-form");
+  if (manualForm) {
+    manualForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const date = $("manual-date").value;
+      const minutes = Number($("manual-minutes").value);
+      if (!isISODate(date) || date > toLocalISODate()) {
+        $("manual-error").textContent = "请选择有效且不晚于今天的日期。";
+        return;
+      }
+      if (!Number.isInteger(minutes) || minutes < 1 || minutes > 600) {
+        $("manual-error").textContent = "补记时长需为 1 至 600 分钟的整数。";
+        return;
+      }
+      state.focusSessions.push({
+        id: makeId(), subject: $("manual-subject").value, seconds: minutes * 60, date,
+        note: $("manual-note").value.trim(), source: "manual", createdAt: new Date().toISOString()
+      });
+      saveState();
+      renderAll();
+      closeDialog($("manual-dialog"));
+      showToast(`已补记 ${minutes} 分钟专注。`);
     });
-    if (!name || !isISODate(date) || date > toLocalISODate()) {
-      $("exam-error").textContent = "请填写考试名称和有效的考试日期。";
-      return;
-    }
-    if (!scores.length) {
-      $("exam-error").textContent = "请至少填写一科成绩。";
-      return;
-    }
-    if (scores.some((item) => !Number.isFinite(item.score) || !Number.isFinite(item.full) || item.score < 0 || item.full <= 0 || item.score > item.full)) {
-      $("exam-error").textContent = "得分需在 0 到单科满分之间，请检查输入。";
-      return;
-    }
-    state.exams.push({ id: makeId(), name, date, scores, createdAt: new Date().toISOString() });
-    saveState();
-    renderAll();
-    closeDialog($("exam-dialog"));
-    showToast("考试成绩已保存。 ");
-  });
+  }
 
-  $("view-exams").addEventListener("click", () => { renderExamList(); openDialog("exam-list-dialog"); });
-  $("exam-list").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-delete-exam]");
-    if (!button || !window.confirm("确定删除这条考试成绩吗？此操作无法撤销。")) return;
-    state.exams = state.exams.filter((item) => item.id !== button.dataset.deleteExam);
-    saveState();
-    renderAll();
-    renderExamList();
-    showToast("成绩记录已删除。 ");
-  });
-
-  $("add-journal").addEventListener("click", () => {
-    $("journal-form").reset();
-    $("journal-date").value = toLocalISODate();
-    $("journal-date").max = toLocalISODate();
-    $("journal-error").textContent = "";
-    openDialog("journal-dialog");
-  });
-
-  $("journal-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const date = $("journal-date").value;
-    const content = $("journal-content").value.trim();
-    if (!isISODate(date) || date > toLocalISODate()) {
-      $("journal-error").textContent = "请选择有效且不晚于今天的日期。";
-      return;
-    }
-    if (!content) {
-      $("journal-error").textContent = "正文还没有写内容。";
-      return;
-    }
-    state.journals.push({
-      id: makeId(), date, title: $("journal-title-input").value.trim(),
-      mood: $("journal-mood").value, content, createdAt: new Date().toISOString()
+  const addExam = $("add-exam");
+  if (addExam) {
+    addExam.addEventListener("click", () => {
+      $("exam-form").reset();
+      $("exam-date").value = toLocalISODate();
+      $("exam-date").max = toLocalISODate();
+      $("score-rows").replaceChildren();
+      addScoreRow();
+      $("exam-error").textContent = "";
+      openDialog("exam-dialog");
     });
-    saveState();
-    renderAll();
-    closeDialog($("journal-dialog"));
-    showToast("今天这一页已收好。 ");
-  });
+  }
+  const addScoreRowBtn = $("add-score-row");
+  if (addScoreRowBtn) addScoreRowBtn.addEventListener("click", () => addScoreRow());
 
-  $("view-journals").addEventListener("click", () => { renderJournalList(); openDialog("journal-list-dialog"); });
-  $("journal-list").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-delete-journal]");
-    if (!button || !window.confirm("确定删除这页日记吗？此操作无法撤销。")) return;
-    state.journals = state.journals.filter((item) => item.id !== button.dataset.deleteJournal);
-    saveState();
-    renderAll();
-    renderJournalList();
-    showToast("日记已删除。 ");
-  });
+  const examForm = $("exam-form");
+  if (examForm) {
+    examForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = $("exam-name").value.trim();
+      const date = $("exam-date").value;
+      const scores = [];
+      document.querySelectorAll(".score-row").forEach((row) => {
+        const [select, scoreInput, fullInput] = row.querySelectorAll("select, input");
+        if (scoreInput.value === "") return;
+        scores.push({ subject: select.value, score: Number(scoreInput.value), full: Number(fullInput.value) });
+      });
+      if (!name || !isISODate(date) || date > toLocalISODate()) {
+        $("exam-error").textContent = "请填写考试名称和有效的考试日期。";
+        return;
+      }
+      if (!scores.length) {
+        $("exam-error").textContent = "请至少填写一科成绩。";
+        return;
+      }
+      if (scores.some((item) => !Number.isFinite(item.score) || !Number.isFinite(item.full) || item.score < 0 || item.full <= 0 || item.score > item.full)) {
+        $("exam-error").textContent = "得分需在 0 到单科满分之间，请检查输入。";
+        return;
+      }
+      state.exams.push({ id: makeId(), name, date, scores, createdAt: new Date().toISOString() });
+      saveState();
+      renderAll();
+      closeDialog($("exam-dialog"));
+      showToast("考试成绩已保存。 ");
+    });
+  }
 
-  $("open-data").addEventListener("click", () => { renderDataStats(); openDialog("data-dialog"); });
-  $("export-data").addEventListener("click", exportData);
-  $("import-data").addEventListener("change", importData);
+  const examPreview = $("exam-preview");
+  if (examPreview) {
+    examPreview.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-delete-exam]");
+      if (!button || !window.confirm("确定删除这条考试成绩吗？此操作无法撤销。")) return;
+      state.exams = state.exams.filter((item) => item.id !== button.dataset.deleteExam);
+      saveState();
+      renderAll();
+      showToast("成绩记录已删除。 ");
+    });
+  }
+
+  const addJournal = $("add-journal");
+  if (addJournal) {
+    addJournal.addEventListener("click", () => {
+      $("journal-form").reset();
+      $("journal-date").value = toLocalISODate();
+      $("journal-date").max = toLocalISODate();
+      $("journal-error").textContent = "";
+      openDialog("journal-dialog");
+    });
+  }
+
+  const journalForm = $("journal-form");
+  if (journalForm) {
+    journalForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const date = $("journal-date").value;
+      const content = $("journal-content").value.trim();
+      if (!isISODate(date) || date > toLocalISODate()) {
+        $("journal-error").textContent = "请选择有效且不晚于今天的日期。";
+        return;
+      }
+      if (!content) {
+        $("journal-error").textContent = "正文还没有写内容。";
+        return;
+      }
+      state.journals.push({
+        id: makeId(), date, title: $("journal-title-input").value.trim(),
+        mood: $("journal-mood").value, content, createdAt: new Date().toISOString()
+      });
+      saveState();
+      renderAll();
+      closeDialog($("journal-dialog"));
+      showToast("今天这一页已收好。 ");
+    });
+  }
+
+  const journalPreview = $("journal-preview");
+  if (journalPreview) {
+    journalPreview.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-delete-journal]");
+      if (!button || !window.confirm("确定删除这页日记吗？此操作无法撤销。")) return;
+      state.journals = state.journals.filter((item) => item.id !== button.dataset.deleteJournal);
+      saveState();
+      renderAll();
+      showToast("日记已删除。 ");
+    });
+  }
+
+  const openData = $("open-data");
+  if (openData) openData.addEventListener("click", () => { renderDataStats(); openDialog("data-dialog"); });
+  const exportDataBtn = $("export-data");
+  if (exportDataBtn) exportDataBtn.addEventListener("click", exportData);
+  const importDataInput = $("import-data");
+  if (importDataInput) importDataInput.addEventListener("change", importData);
 
   window.addEventListener("pagehide", () => {
     if (state.timer.startedAt) state.timer.elapsed = currentTimerElapsed();
@@ -626,4 +661,4 @@ function bindEvents() {
 bindDialogs();
 bindEvents();
 renderAll();
-setInterval(renderTimer, 1000);
+if (PAGE === "focus") setInterval(renderTimer, 1000);

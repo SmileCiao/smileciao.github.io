@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">跳到主要内容</a>
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="watermark" aria-hidden="true">RETICENTIA</div>
@@ -22,14 +22,15 @@
   <div class="sky-orb sky-orb-two" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="reticentia 的王国首页">
+    <a class="brand" href="./index.html" aria-label="reticentia 首页">
       <span class="brand-seal" aria-hidden="true">R</span>
       <span class="brand-name">reticentia<small>FIELD NOTES · 2028</small></span>
     </a>
     <nav class="site-nav" aria-label="页面导航">
-      <a href="#focus">专注</a>
-      <a href="#scores">成绩</a>
-      <a href="#journal">日记</a>
+      <a href="./index.html" aria-current="page">首页</a>
+      <a href="./focus.html">专注</a>
+      <a href="./scores.html">成绩</a>
+      <a href="./journal.html">日记</a>
     </nav>
     <button class="button button-quiet header-action" id="open-data" type="button">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>
@@ -64,7 +65,7 @@
             <span id="today-text">正在读取日期</span>
             <span id="journey-day">DAY ---</span>
           </div>
-          <a class="button button-primary countdown-action" href="#focus">开始今天的专注</a>
+          <a class="button button-primary countdown-action" href="./focus.html">开始今天的专注</a>
         </div>
         <p class="hero-note">高考日期按 <time datetime="2028-06-07">2028 年 6 月 7 日</time> 计算</p>
       </div>
@@ -76,48 +77,26 @@
       </div>
     </section>
 
-    <section class="workspace" aria-label="备考工作台">
-      <article class="panel focus-panel reveal" id="focus" aria-labelledby="focus-title">
+    <section class="workspace home-overview" aria-label="备考总览">
+      <article class="panel overview-panel reveal" aria-labelledby="overview-title">
         <header class="panel-header">
           <div>
-            <p class="section-index">01 / FOCUS</p>
-            <h2 id="focus-title">专注计时</h2>
+            <p class="section-index">01 / TODAY</p>
+            <h2 id="overview-title">今日概览</h2>
           </div>
-          <button class="button button-quiet" id="manual-focus" type="button">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-            补记时长
-          </button>
         </header>
-
-        <div class="focus-layout">
-          <div class="timer-column">
-            <p class="timer-status" id="timer-status"><span></span>准备开始</p>
-            <div class="timer" role="timer" aria-label="本次专注时长">
-              <span id="timer-hours">00</span><i>:</i><span id="timer-minutes">00</span><i>:</i><span id="timer-seconds">00</span>
-            </div>
-            <p class="timer-caption">小时　　分钟　　秒</p>
-          </div>
-
-          <div class="subject-column">
-            <p class="field-label" id="subject-label">选择本次科目</p>
-            <div class="subject-picker" id="subject-picker" role="group" aria-labelledby="subject-label"></div>
-          </div>
-        </div>
-
-        <div class="timer-actions">
-          <button class="button button-primary" id="timer-toggle" type="button">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></svg>
-            <span>开始专注</span>
-          </button>
-          <button class="button button-secondary" id="timer-finish" type="button" disabled>结束并记录</button>
-          <button class="text-button" id="timer-reset" type="button" disabled>清零</button>
-        </div>
-
-        <footer class="focus-summary">
+        <div class="focus-summary">
           <div><span>今日专注</span><strong id="today-minutes">0 <small>分钟</small></strong></div>
           <div><span>今日次数</span><strong id="today-sessions">0 <small>次</small></strong></div>
           <p>计时会保存在本机，刷新页面也不会丢失。</p>
-        </footer>
+        </div>
+        <div class="overview-links">
+          <a class="button button-primary" href="./focus.html">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></svg>
+            去专注
+          </a>
+          <a class="button button-secondary" href="./journal.html">写日记</a>
+        </div>
       </article>
 
       <article class="panel heatmap-panel reveal" aria-labelledby="heatmap-title">
@@ -140,45 +119,6 @@
           <div class="heatmap-legend" aria-label="颜色越深表示学习时间越长">少<span data-level="0"></span><span data-level="1"></span><span data-level="2"></span><span data-level="3"></span><span data-level="4"></span>多</div>
         </div>
       </article>
-
-      <article class="panel scores-panel reveal" id="scores" aria-labelledby="scores-title">
-        <header class="panel-header">
-          <div>
-            <p class="section-index">03 / MILESTONES</p>
-            <h2 id="scores-title">考试成绩</h2>
-          </div>
-          <button class="text-link" id="view-exams" type="button">查看全部<span aria-hidden="true">→</span></button>
-        </header>
-        <div class="empty-state" id="exam-empty">
-          <div class="empty-illustration" aria-hidden="true"><span></span><span></span><span></span></div>
-          <h3>记录每一次考试的分数</h3>
-          <p>分数不是结论，只是用来校准方向的坐标。</p>
-        </div>
-        <div class="record-list" id="exam-preview"></div>
-        <button class="button button-secondary panel-bottom-action" id="add-exam" type="button">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          记录成绩
-        </button>
-      </article>
-
-      <article class="panel journal-panel reveal" id="journal" aria-labelledby="journal-title">
-        <header class="panel-header">
-          <div>
-            <p class="section-index">04 / JOURNAL</p>
-            <h2 id="journal-title">备考日记</h2>
-          </div>
-          <button class="text-link" id="view-journals" type="button">查看全部<span aria-hidden="true">→</span></button>
-        </header>
-        <div class="journal-empty empty-state" id="journal-empty">
-          <p class="handwritten">今天有什么想记的？</p>
-          <p>一道弄懂的题，一阵夏天的风，<br>或者只是普普通通、却也做过一点的一天。</p>
-        </div>
-        <div class="journal-preview" id="journal-preview"></div>
-        <button class="button button-primary panel-bottom-action" id="add-journal" type="button">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 16-1 4 4-1L19 8l-3-3L5 16Zm9-9 3 3"/></svg>
-          写日记
-        </button>
-      </article>
     </section>
   </main>
 
@@ -187,61 +127,6 @@
     <p class="storage-notice">当前版本的数据仅保存在此浏览器中，不会上传。请定期通过「数据管理」导出备份。</p>
     <p class="footer-meta">RETICENTIA · FIELD NOTES · FOR 2028</p>
   </footer>
-
-  <dialog id="manual-dialog" class="dialog">
-    <form id="manual-form" method="dialog">
-      <header class="dialog-header"><div><p class="section-index">FOCUS NOTE</p><h2>补记专注时长</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
-      <div class="form-grid">
-        <label>科目<select id="manual-subject" required></select></label>
-        <label>日期<input id="manual-date" type="date" required></label>
-        <label>时长（分钟）<input id="manual-minutes" type="number" min="1" max="600" step="1" placeholder="例如 45" required></label>
-        <label>备注（可选）<input id="manual-note" type="text" maxlength="80" placeholder="例如：函数专题"></label>
-      </div>
-      <p class="form-error" id="manual-error" role="alert"></p>
-      <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">取消</button><button class="button button-primary" type="submit">保存记录</button></footer>
-    </form>
-  </dialog>
-
-  <dialog id="exam-dialog" class="dialog dialog-wide">
-    <form id="exam-form" method="dialog">
-      <header class="dialog-header"><div><p class="section-index">NEW MILESTONE</p><h2>记录考试成绩</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
-      <div class="form-grid two-columns">
-        <label>考试名称<input id="exam-name" type="text" maxlength="50" placeholder="例如：高三上学期期末考" required></label>
-        <label>考试日期<input id="exam-date" type="date" required></label>
-      </div>
-      <div class="score-heading"><span>科目成绩</span><button class="text-button" id="add-score-row" type="button">＋ 添加科目</button></div>
-      <div class="score-rows" id="score-rows"></div>
-      <p class="form-help">至少填写一科。单科满分可以自行设置，未考试的科目无需添加。</p>
-      <p class="form-error" id="exam-error" role="alert"></p>
-      <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">取消</button><button class="button button-primary" type="submit">保存成绩</button></footer>
-    </form>
-  </dialog>
-
-  <dialog id="journal-dialog" class="dialog">
-    <form id="journal-form" method="dialog">
-      <header class="dialog-header"><div><p class="section-index">A PAGE OF TODAY</p><h2>写下今天</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
-      <div class="form-grid two-columns">
-        <label>日期<input id="journal-date" type="date" required></label>
-        <label>今天像什么天气<select id="journal-mood"><option value="晴">晴</option><option value="多云">多云</option><option value="微风">微风</option><option value="雨">雨</option></select></label>
-      </div>
-      <label class="full-field">标题（可选）<input id="journal-title-input" type="text" maxlength="50" placeholder="给今天起个名字"></label>
-      <label class="full-field">正文<textarea id="journal-content" rows="7" maxlength="5000" placeholder="今天有什么想记的？" required></textarea></label>
-      <p class="form-error" id="journal-error" role="alert"></p>
-      <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">取消</button><button class="button button-primary" type="submit">保存日记</button></footer>
-    </form>
-  </dialog>
-
-  <dialog id="exam-list-dialog" class="dialog dialog-wide">
-    <header class="dialog-header"><div><p class="section-index">ALL MILESTONES</p><h2>全部考试成绩</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
-    <div id="exam-list" class="all-records"></div>
-    <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">关闭</button></footer>
-  </dialog>
-
-  <dialog id="journal-list-dialog" class="dialog dialog-wide">
-    <header class="dialog-header"><div><p class="section-index">ALL PAGES</p><h2>全部备考日记</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
-    <div id="journal-list" class="all-records"></div>
-    <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">关闭</button></footer>
-  </dialog>
 
   <dialog id="data-dialog" class="dialog">
     <header class="dialog-header"><div><p class="section-index">YOUR DATA</p><h2>数据管理</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>

@@ -279,7 +279,25 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .hero-quote p { position: relative; font-family: var(--font-display); font-size: .92rem; line-height: 1.8; }
 .quote-sign { display: block; margin-top: .5rem; color: var(--color-faint); font-size: .62rem; }
 
+/* 导航当前页高亮 */
+.site-nav a[aria-current="page"] { color: var(--color-accent); }
+.site-nav a[aria-current="page"]::after { left: 0; width: 100%; }
+
+/* 子页页头 */
+.page-head { width: min(calc(100% - 3rem), var(--content)); margin: 0 auto; padding: 4.5rem 0 2.5rem; }
+.page-title { font-family: var(--font-display); font-size: var(--step-3); font-weight: 700; letter-spacing: .02em; }
+.page-intro { margin-top: .75rem; color: var(--color-muted); max-width: 34rem; }
+
 .workspace { width: min(calc(100% - 3rem), var(--content)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, .85fr); gap: var(--space-4); align-items: start; }
+/* 首页概览 */
+.home-overview { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.overview-panel { display: flex; flex-direction: column; }
+.overview-links { display: flex; gap: .75rem; margin-top: var(--space-4); }
+/* 专注页 / 成绩页 / 日记页：单列或自适应 */
+.focus-page, .scores-page, .journal-page { grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr); }
+.scores-page, .journal-page { display: block; }
+.scores-page .panel, .journal-page .panel { max-width: none; }
+.journal-page .journal-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .panel { position: relative; padding: clamp(1.25rem, 3vw, 2.25rem); background: rgba(21, 24, 29, .82); border: 1px solid rgba(213, 69, 65, .14); border-radius: var(--radius-md); box-shadow: var(--shadow-1); }
 .panel::after { content: ""; position: absolute; pointer-events: none; inset: .45rem; border: 1px solid rgba(198, 201, 205, .08); border-radius: 8px; }
 .panel > * { position: relative; z-index: 1; }
@@ -362,6 +380,7 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .journal-card:nth-child(2n) { transform: rotate(.5deg); }
 .journal-card h3 { margin: .4rem 0 .65rem; font-family: var(--font-display); font-size: var(--step-1); }
 .journal-card p { display: -webkit-box; overflow: hidden; color: var(--color-muted); font-size: var(--step--1); white-space: pre-wrap; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+.journal-page .journal-card p { display: block; overflow: visible; white-space: pre-wrap; -webkit-line-clamp: unset; }
 .journal-weather { color: var(--color-accent); font-size: .66rem; letter-spacing: .12em; }
 
 .site-footer { width: min(calc(100% - 3rem), var(--content)); margin: var(--space-6) auto 0; padding: var(--space-5) 0 var(--space-5); border-top: 1px solid var(--color-border); text-align: center; }

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="reticentia · 备考日记：记下每一天，为 2028 高考留一份手记。">
+  <title>日记 · reticentia</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body data-page="journal">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="watermark" aria-hidden="true">RETICENTIA</div>
+  <div class="diagonal" aria-hidden="true"></div>
+  <div class="fleur-bg" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-one" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-two" aria-hidden="true"></div>
+  <div class="sky-orb sky-orb-one" aria-hidden="true"></div>
+  <div class="sky-orb sky-orb-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="reticentia 首页">
+      <span class="brand-seal" aria-hidden="true">R</span>
+      <span class="brand-name">reticentia<small>FIELD NOTES · 2028</small></span>
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="./index.html">首页</a>
+      <a href="./focus.html">专注</a>
+      <a href="./scores.html">成绩</a>
+      <a href="./journal.html" aria-current="page">日记</a>
+    </nav>
+    <button class="button button-quiet header-action" id="open-data" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>
+      数据管理
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="page-head reveal">
+      <p class="section-index">JOURNAL</p>
+      <h1 class="page-title">备考日记</h1>
+      <p class="page-intro">记下那些不算好、却还在继续的日子。</p>
+    </section>
+
+    <section class="workspace journal-page" aria-label="备考日记列表">
+      <article class="panel journal-panel reveal" aria-labelledby="journal-title">
+        <header class="panel-header">
+          <div>
+            <p class="section-index">04 / JOURNAL</p>
+            <h2 id="journal-title">全部日记</h2>
+          </div>
+          <button class="button button-primary" id="add-journal" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 16-1 4 4-1L19 8l-3-3L5 16Zm9-9 3 3"/></svg>
+            写日记
+          </button>
+        </header>
+        <div class="journal-empty empty-state" id="journal-empty">
+          <p class="handwritten">今天有什么想记的？</p>
+          <p>一道弄懂的题，一阵夏天的风，<br>或者只是普普通通、却也做过一点的一天。</p>
+        </div>
+        <div class="journal-preview" id="journal-preview"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-message"><span class="brand-seal small" aria-hidden="true">R</span><p>写实一点，记久一点。</p></div>
+    <p class="storage-notice">当前版本的数据仅保存在此浏览器中，不会上传。请定期通过「数据管理」导出备份。</p>
+    <p class="footer-meta">RETICENTIA · FIELD NOTES · FOR 2028</p>
+  </footer>
+
+  <dialog id="journal-dialog" class="dialog">
+    <form id="journal-form" method="dialog">
+      <header class="dialog-header"><div><p class="section-index">A PAGE OF TODAY</p><h2>写下今天</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
+      <div class="form-grid two-columns">
+        <label>日期<input id="journal-date" type="date" required></label>
+        <label>今天像什么天气<select id="journal-mood"><option value="晴">晴</option><option value="多云">多云</option><option value="微风">微风</option><option value="雨">雨</option></select></label>
+      </div>
+      <label class="full-field">标题（可选）<input id="journal-title-input" type="text" maxlength="50" placeholder="给今天起个名字"></label>
+      <label class="full-field">正文<textarea id="journal-content" rows="7" maxlength="5000" placeholder="今天有什么想记的？" required></textarea></label>
+      <p class="form-error" id="journal-error" role="alert"></p>
+      <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">取消</button><button class="button button-primary" type="submit">保存日记</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="data-dialog" class="dialog">
+    <header class="dialog-header"><div><p class="section-index">YOUR DATA</p><h2>数据管理</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
+    <div class="privacy-note"><strong>只保存在当前浏览器</strong><p>网站没有服务器数据库，也不会上传你的成绩和日记。清理浏览器数据前，请先导出备份。</p></div>
+    <div class="data-stats" id="data-stats"></div>
+    <div class="data-actions">
+      <button class="button button-primary" id="export-data" type="button">导出全部数据</button>
+      <label class="button button-secondary file-button">导入备份<input id="import-data" type="file" accept="application/json,.json"></label>
+    </div>
+    <p class="form-help">导入会替换当前浏览器中的全部备考数据，导入前会先请求确认。</p>
+    <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">完成</button></footer>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
