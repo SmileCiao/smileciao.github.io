@@ -211,7 +211,7 @@ function renderTimer() {
   $("timer-status").classList.toggle("running", running);
   $("timer-status").lastChild.textContent = running ? `正在专注 · ${state.timer.subject}` : elapsed > 0 ? "计时已暂停" : "准备开始";
   document.querySelectorAll(".subject-button").forEach((button) => { button.disabled = running; });
-  document.title = running ? `${time.hours}:${time.minutes}:${time.seconds} · reticentia 的王国` : "reticentia 的王国 · 2028 高考备考";
+  document.title = running ? `${time.hours}:${time.minutes}:${time.seconds} · reticentia` : "reticentia · 2028 高考备考";
 }
 
 function toggleTimer() {
@@ -346,7 +346,7 @@ function renderExamList() {
   const exams = sortedExams();
   $("exam-list").innerHTML = exams.length
     ? exams.map((exam) => examCard(exam, true)).join("")
-    : '<div class="empty-state"><p>还没有考试成绩，先记录第一次吧。</p></div>';
+    : '<div class="empty-state"><p>还没有成绩记录，先记下第一次。</p></div>';
 }
 
 function addScoreRow(subject = "数学") {
@@ -410,7 +410,7 @@ function renderJournalList() {
   const journals = sortedJournals();
   $("journal-list").innerHTML = journals.length
     ? journals.map((entry) => journalCard(entry, true, true)).join("")
-    : '<div class="empty-state"><p>还没有日记，今天就是很好的第一页。</p></div>';
+    : '<div class="empty-state"><p>还没有日记，今天就是第一页。</p></div>';
 }
 
 function renderDataStats() {
@@ -429,7 +429,7 @@ function renderAll() {
 }
 
 function exportData() {
-  const payload = { ...state, exportedAt: new Date().toISOString(), app: "reticentia 的王国" };
+  const payload = { ...state, exportedAt: new Date().toISOString(), app: "reticentia" };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -450,7 +450,7 @@ async function importData(event) {
     if (file.size > 5 * 1024 * 1024) throw new Error("备份文件超过 5MB，无法导入。 ");
     const raw = JSON.parse(await file.text());
     if (!raw || raw.version !== DATA_VERSION || !Array.isArray(raw.focusSessions) || !Array.isArray(raw.exams) || !Array.isArray(raw.journals)) {
-      throw new Error("这不是受支持的王国备份文件。 ");
+      throw new Error("这不是受支持的备份文件。 ");
     }
     if (!window.confirm("导入会替换当前浏览器中的全部专注、成绩和日记数据，且无法撤销。确定继续吗？")) return;
     state = normalizeState(raw);
@@ -593,7 +593,7 @@ function bindEvents() {
     saveState();
     renderAll();
     closeDialog($("journal-dialog"));
-    showToast("今天这一页已经收好。 ");
+    showToast("今天这一页已收好。 ");
   });
 
   $("view-journals").addEventListener("click", () => { renderJournalList(); openDialog("journal-list-dialog"); });

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171a2b">
+  <meta name="theme-color" content="#0d0f12">
   <meta name="description" content="reticentia 的王国：面向 2028 年高考的倒计时、专注记录、考试成绩与备考日记。">
-  <title>reticentia 的王国 · 2028 高考备考</title>
+  <title>reticentia · 2028 高考备考</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
@@ -13,13 +13,18 @@
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
   <div class="paper-grain" aria-hidden="true"></div>
+  <div class="watermark" aria-hidden="true">RETICENTIA</div>
+  <div class="diagonal" aria-hidden="true"></div>
+  <div class="fleur-bg" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-one" aria-hidden="true"></div>
+  <div class="ref-figure ref-figure-two" aria-hidden="true"></div>
   <div class="sky-orb sky-orb-one" aria-hidden="true"></div>
   <div class="sky-orb sky-orb-two" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="reticentia 的王国首页">
       <span class="brand-seal" aria-hidden="true">R</span>
-      <span class="brand-name">reticentia 的王国<small>KINGDOM OF RETICENTIA</small></span>
+      <span class="brand-name">reticentia<small>FIELD NOTES · 2028</small></span>
     </a>
     <nav class="site-nav" aria-label="页面导航">
       <a href="#focus">专注</a>
@@ -35,11 +40,11 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy reveal">
-        <p class="eyebrow"><span></span>2027，向着王城的方向</p>
-        <h1 id="hero-title">把每一天，<br>刻进<span>王国</span>。</h1>
-        <p class="hero-intro">这不是一份完美的计划表，而是一本认真开疆拓土的手记。记下专注、进步，也记下偶尔疲惫但依然没有放弃的自己。</p>
+        <p class="eyebrow"><span></span>2027，倒计时进行中</p>
+        <h1 id="hero-title">把每一天，<br>如实<span>记下</span>。</h1>
+        <p class="hero-intro">不是计划表，是一份手记。记专注、记进度，也记下那些不算好、却还在继续的日子。</p>
         <div class="dream-school">
-          <span class="dream-label">目标王座</span>
+          <span class="dream-label">目标</span>
           <strong>华东师范大学</strong>
           <span class="dream-dot" aria-hidden="true"></span>
           <span>计算机科学与技术</span>
@@ -51,7 +56,7 @@
         <div class="cloud cloud-two" aria-hidden="true"></div>
         <div class="countdown-card">
           <div class="tape" aria-hidden="true"></div>
-          <p class="countdown-kicker">DISTANCE TO THE THRONE</p>
+          <p class="countdown-kicker">COUNTDOWN</p>
           <p class="countdown-label">距离 2028 年高考还有</p>
           <div class="countdown-number"><strong id="days-left">---</strong><span>天</span></div>
           <div class="countdown-rule" aria-hidden="true"></div>
@@ -66,8 +71,8 @@
 
       <div class="hero-quote reveal">
         <span class="quote-mark" aria-hidden="true">“</span>
-        <p>不必一下子望见王座，<br>先守好今天这一程。</p>
-        <span class="quote-sign">reticentia 的王国 · 卷首</span>
+        <p>不必看太远，<br>先把今天做完。</p>
+        <span class="quote-sign">reticentia · 卷首</span>
       </div>
     </section>
 
@@ -146,8 +151,8 @@
         </header>
         <div class="empty-state" id="exam-empty">
           <div class="empty-illustration" aria-hidden="true"><span></span><span></span><span></span></div>
-          <h3>记录每一次考试的进步</h3>
-          <p>分数不是定义，而是你调整方向的坐标。</p>
+          <h3>记录每一次考试的分数</h3>
+          <p>分数不是结论，只是用来校准方向的坐标。</p>
         </div>
         <div class="record-list" id="exam-preview"></div>
         <button class="button button-secondary panel-bottom-action" id="add-exam" type="button">
@@ -165,8 +170,8 @@
           <button class="text-link" id="view-journals" type="button">查看全部<span aria-hidden="true">→</span></button>
         </header>
         <div class="journal-empty empty-state" id="journal-empty">
-          <p class="handwritten">今天有什么想留下的？</p>
-          <p>一道终于弄懂的题，一阵夏天的风，<br>或者只是普普通通、却也努力过的一天。</p>
+          <p class="handwritten">今天有什么想记的？</p>
+          <p>一道弄懂的题，一阵夏天的风，<br>或者只是普普通通、却也做过一点的一天。</p>
         </div>
         <div class="journal-preview" id="journal-preview"></div>
         <button class="button button-primary panel-bottom-action" id="add-journal" type="button">
@@ -178,9 +183,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-message"><span class="brand-seal small" aria-hidden="true">R</span><p>愿你落笔有神，也愿你加冕为王。</p></div>
+    <div class="footer-message"><span class="brand-seal small" aria-hidden="true">R</span><p>写实一点，记久一点。</p></div>
     <p class="storage-notice">当前版本的数据仅保存在此浏览器中，不会上传。请定期通过「数据管理」导出备份。</p>
-    <p class="footer-meta">KINGDOM OF RETICENTIA · FOR 2028</p>
+    <p class="footer-meta">RETICENTIA · FIELD NOTES · FOR 2028</p>
   </footer>
 
   <dialog id="manual-dialog" class="dialog">
@@ -220,7 +225,7 @@
         <label>今天像什么天气<select id="journal-mood"><option value="晴">晴</option><option value="多云">多云</option><option value="微风">微风</option><option value="雨">雨</option></select></label>
       </div>
       <label class="full-field">标题（可选）<input id="journal-title-input" type="text" maxlength="50" placeholder="给今天起个名字"></label>
-      <label class="full-field">正文<textarea id="journal-content" rows="7" maxlength="5000" placeholder="今天有什么想留下的？" required></textarea></label>
+      <label class="full-field">正文<textarea id="journal-content" rows="7" maxlength="5000" placeholder="今天有什么想记的？" required></textarea></label>
       <p class="form-error" id="journal-error" role="alert"></p>
       <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">取消</button><button class="button button-primary" type="submit">保存日记</button></footer>
     </form>
