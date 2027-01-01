@@ -1,0 +1,207 @@
+/*
+  reticentia · 欢迎页
+  参考：红白粉二次元立绘 —— 浅粉渐变、红白点缀、柔和高明度。
+  四个专题入口各自独立配色，人物手臂悬停实时指向。
+*/
+:root {
+  --bg-top: #fdf3f4;
+  --bg-bottom: #fbe3e7;
+  --ink: #4a3238;
+  --ink-soft: #8a6a72;
+  --pink: #e86a7e;
+  --pink-deep: #d64541;
+  --white: #ffffff;
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, serif;
+  --font-body: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+p, h1, h2 { margin: 0; }
+::selection { background: #fbd9e0; color: var(--pink-deep); }
+
+.welcome {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(360px, 1fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem clamp(1.5rem, 5vw, 6rem);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ===== 左侧：人物 + 手臂 ===== */
+.guide-stage {
+  position: relative;
+  height: min(78vh, 780px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.guide-glow {
+  position: absolute;
+  inset: 8% 6%;
+  background: radial-gradient(circle, rgba(255,255,255,.7), rgba(255,220,228,.35) 55%, transparent 75%);
+  border-radius: 50%;
+  filter: blur(6px);
+  z-index: 0;
+}
+.guide-img {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px rgba(190, 90, 110, .25));
+  transition: transform .5s var(--ease);
+}
+@keyframes guide-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.guide-stage.idle .guide-img { animation: guide-float 6s ease-in-out infinite; }
+
+/* 指示箭头：从人物指向入口 */
+.guide-pointer {
+  position: absolute;
+  z-index: 2;
+  width: 120px;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: left center;
+  transition: opacity .3s var(--ease), transform .45s var(--ease);
+  filter: drop-shadow(0 2px 5px rgba(190, 90, 110, .4));
+}
+
+/* ===== 右侧：标题 + 入口 ===== */
+.welcome-panel { position: relative; z-index: 3; }
+.welcome-eyebrow {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .28em;
+  color: var(--pink-deep);
+  margin-bottom: 1.4rem;
+}
+.welcome-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.welcome-title span {
+  position: relative;
+  color: var(--pink-deep);
+}
+.welcome-title span::after {
+  content: "";
+  position: absolute;
+  left: -.03em; right: -.08em; bottom: .06em;
+  height: .18em;
+  background: rgba(232, 106, 126, .28);
+  z-index: -1;
+  transform: rotate(-1.5deg);
+  border-radius: 2px;
+}
+.welcome-sub {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  max-width: 30rem;
+}
+
+.portal-nav {
+  margin-top: 2rem;
+  display: grid;
+  gap: .85rem;
+}
+.portal-entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: .95rem 1.3rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 18px rgba(190, 90, 110, .12);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease);
+  overflow: hidden;
+}
+.portal-entry:hover {
+  transform: translateX(8px) translateY(-2px);
+  border-color: currentColor;
+  background: rgba(255,255,255,.9);
+}
+.portal-no {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .12em;
+  opacity: .6;
+  writing-mode: vertical-rl;
+  padding: .2rem 0;
+}
+.portal-info { flex: 1 1 auto; display: flex; flex-direction: column; gap: .15rem; }
+.portal-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.portal-en { font-family: var(--font-mono); font-size: .6rem; letter-spacing: .22em; opacity: .55; }
+.portal-desc { font-size: .78rem; opacity: .7; }
+.portal-go { font-size: 1.4rem; opacity: .5; transition: transform .35s var(--ease), opacity .35s; }
+.portal-entry:hover .portal-go { transform: translateX(4px); opacity: 1; }
+
+/* 四个入口的差异化配色 */
+.portal-gaokao { color: #b52d26; }
+.portal-gaokao::before { background: linear-gradient(90deg, #d64541, transparent); }
+.portal-coding { color: #3a5fb0; }
+.portal-coding::before { background: linear-gradient(90deg, #4a7bff, transparent); }
+.portal-psycho { color: #5b4a8a; }
+.portal-psycho::before { background: linear-gradient(90deg, #7a5cc0, transparent); }
+.portal-finance { color: #2f7a5a; }
+.portal-finance::before { background: linear-gradient(90deg, #2f9e6e, transparent); }
+
+.portal-entry::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  opacity: .8;
+  border-radius: 0 4px 4px 0;
+}
+.portal-entry:hover::before { width: 5px; opacity: 1; }
+
+.welcome-foot {
+  margin-top: 2rem;
+  font-size: .74rem;
+  color: var(--ink-soft);
+  opacity: .8;
+}
+
+/* 移动端 */
+@media (max-width: 860px) {
+  .welcome { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 1.25rem; }
+  .guide-stage { height: 46vh; order: 2; }
+  .welcome-panel { order: 1; }
+  .guide-pointer { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-img, .guide-pointer, .portal-entry { animation: none !important; transition: none !important; }
+}

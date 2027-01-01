@@ -3,121 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0f12">
-  <meta name="description" content="reticentia 的王国：面向 2028 年高考的倒计时、专注记录、考试成绩与备考日记。">
-  <title>reticentia · 2028 高考备考</title>
+  <meta name="theme-color" content="#fdf3f4">
+  <meta name="description" content="reticentia · 欢迎页：进入高考、编程、精神分析、金融学四个学习专题。">
+  <title>reticentia · 欢迎</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./welcome.css">
+  <script defer src="./welcome.js"></script>
 </head>
-<body data-page="home" data-track="gaokao">
-  <a class="skip-link" href="#main">跳到主要内容</a>
-  <div class="paper-grain" aria-hidden="true"></div>
-  <div class="watermark" aria-hidden="true">RETICENTIA</div>
-  <div class="diagonal" aria-hidden="true"></div>
-  <div class="fleur-bg" aria-hidden="true"></div>
-  <div class="ref-figure ref-figure-one" aria-hidden="true"></div>
-  <div class="ref-figure ref-figure-two" aria-hidden="true"></div>
-  <div class="sky-orb sky-orb-one" aria-hidden="true"></div>
-  <div class="sky-orb sky-orb-two" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="brand" href="./index.html" aria-label="reticentia 首页">
-      <span class="brand-seal" aria-hidden="true">R</span>
-      <span class="brand-name">reticentia<small>FIELD NOTES · 2028</small></span>
-    </a>
-    <nav class="track-nav" aria-label="专题切换">
-      <a href="./index.html" class="track-link active" aria-current="page">高考</a>
-      <a href="./coding.html" class="track-link">编程</a>
-      <a href="./psychoanalysis.html" class="track-link">精神分析</a>
-      <a href="./finance.html" class="track-link">金融学</a>
-    </nav>
-    <button class="button button-quiet header-action" id="open-data" type="button">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>
-      数据管理
-    </button>
-  </header>
-
-  <main id="main">
-    <section class="hero hero-welcome" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span></span>2027，倒计时进行中</p>
-        <h1 id="hero-title">把每一天，<br>如实<span>记下</span>。</h1>
-        <p class="hero-intro">不是计划表，是一份手记。记专注、记进度，也记下那些不算好、却还在继续的日子。</p>
-      </div>
-
-      <div class="countdown-wrap reveal">
-        <div class="cloud cloud-one" aria-hidden="true"></div>
-        <div class="cloud cloud-two" aria-hidden="true"></div>
-        <div class="countdown-card">
-          <div class="tape" aria-hidden="true"></div>
-          <p class="countdown-kicker">COUNTDOWN · 2028</p>
-          <div class="countdown-number"><strong id="days-left">---</strong><span>天</span></div>
-          <p class="countdown-label">距离 2028 年高考</p>
-          <div class="countdown-rule" aria-hidden="true"></div>
-          <div class="today-line">
-            <span id="today-text">正在读取日期</span>
-            <span id="journey-day">DAY ---</span>
-          </div>
-        </div>
-        <p class="hero-note">高考日期按 <time datetime="2028-06-07">2028 年 6 月 7 日</time> 计算</p>
-      </div>
+<body>
+  <main class="welcome" id="welcome">
+    <!-- 左侧：人物立绘（随入口悬停倾斜） -->
+    <section class="guide-stage idle" id="guide-stage" aria-hidden="true">
+      <div class="guide-glow"></div>
+      <img class="guide-img" id="guide-img" src="./assets/guide.png" alt="">
+      <svg class="guide-pointer" id="guide-pointer" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="pointer-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#e86a7e"/>
+            <stop offset="1" stop-color="#d64541"/>
+          </linearGradient>
+        </defs>
+        <!-- 从人物位置指向入口的箭头 -->
+        <path d="M10 60 C 40 55, 70 48, 96 40" fill="none" stroke="url(#pointer-grad)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M96 40 L 84 36 L 90 48 Z" fill="#d64541"/>
+        <circle cx="10" cy="60" r="5" fill="#e86a7e" opacity=".8"/>
+      </svg>
     </section>
 
-    <section class="portal" aria-label="进入备考">
-      <div class="portal-grid">
-        <a class="portal-card reveal" href="./focus.html">
-          <span class="portal-index">01</span>
-          <h2>专注</h2>
-          <p>计时、补记，记录每一次投入。</p>
-          <span class="portal-arrow" aria-hidden="true">→</span>
+    <!-- 右侧：标题 + 四个入口 -->
+    <section class="welcome-panel">
+      <header class="welcome-head">
+        <p class="welcome-eyebrow">RETICENTIA · FIELD NOTES</p>
+        <h1 class="welcome-title">今天，<br>进<span>哪一扇门</span>？</h1>
+        <p class="welcome-sub">四个专题，四份手记。选一个，进去坐坐。</p>
+      </header>
+
+      <nav class="portal-nav" aria-label="专题入口">
+        <a class="portal-entry portal-gaokao" href="./gaokao.html" data-target="0">
+          <span class="portal-no">01</span>
+          <span class="portal-info">
+            <strong class="portal-name">高考</strong>
+            <small class="portal-en">GAOKAO</small>
+            <span class="portal-desc">倒计时 · 专注 · 成绩 · 错题</span>
+          </span>
+          <span class="portal-go" aria-hidden="true">→</span>
         </a>
-        <a class="portal-card reveal" href="./scores.html">
-          <span class="portal-index">02</span>
-          <h2>成绩</h2>
-          <p>记下分数，校准方向。</p>
-          <span class="portal-arrow" aria-hidden="true">→</span>
+        <a class="portal-entry portal-coding" href="./coding.html" data-target="1">
+          <span class="portal-no">02</span>
+          <span class="portal-info">
+            <strong class="portal-name">编程</strong>
+            <small class="portal-en">CODING</small>
+            <span class="portal-desc">计划 · 笔记 · 复盘</span>
+          </span>
+          <span class="portal-go" aria-hidden="true">→</span>
         </a>
-        <a class="portal-card reveal" href="./journal.html">
-          <span class="portal-index">03</span>
-          <h2>日记</h2>
-          <p>给每一天留一页。</p>
-          <span class="portal-arrow" aria-hidden="true">→</span>
+        <a class="portal-entry portal-psycho" href="./psychoanalysis.html" data-target="2">
+          <span class="portal-no">03</span>
+          <span class="portal-info">
+            <strong class="portal-name">精神分析</strong>
+            <small class="portal-en">PSYCHOANALYSIS</small>
+            <span class="portal-desc">计划 · 笔记 · 复盘</span>
+          </span>
+          <span class="portal-go" aria-hidden="true">→</span>
         </a>
-        <a class="portal-card reveal" href="./mistakes.html">
-          <span class="portal-index">04</span>
-          <h2>错题本</h2>
-          <p>记下错的，才算真的会。</p>
-          <span class="portal-arrow" aria-hidden="true">→</span>
+        <a class="portal-entry portal-finance" href="./finance.html" data-target="3">
+          <span class="portal-no">04</span>
+          <span class="portal-info">
+            <strong class="portal-name">金融学</strong>
+            <small class="portal-en">FINANCE</small>
+            <span class="portal-desc">计划 · 笔记 · 复盘</span>
+          </span>
+          <span class="portal-go" aria-hidden="true">→</span>
         </a>
-        <a class="portal-card reveal" href="./dashboard.html">
-          <span class="portal-index">05</span>
-          <h2>看板</h2>
-          <p>数字里看清节奏。</p>
-          <span class="portal-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
+      </nav>
+
+      <p class="welcome-foot">数据只存在你的浏览器里，不联网。</p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="footer-message"><span class="brand-seal small" aria-hidden="true">R</span><p>写实一点，记久一点。</p></div>
-    <p class="storage-notice">当前版本的数据仅保存在此浏览器中，不会上传。请定期通过「数据管理」导出备份。</p>
-    <p class="footer-meta">RETICENTIA · FIELD NOTES · FOR 2028</p>
-  </footer>
-
-  <dialog id="data-dialog" class="dialog">
-    <header class="dialog-header"><div><p class="section-index">YOUR DATA</p><h2>数据管理</h2></div><button class="icon-button dialog-close" type="button" aria-label="关闭">×</button></header>
-    <div class="privacy-note"><strong>只保存在当前浏览器</strong><p>网站没有服务器数据库，也不会上传你的成绩和日记。清理浏览器数据前，请先导出备份。</p></div>
-    <div class="data-stats" id="data-stats"></div>
-    <div class="data-actions">
-      <button class="button button-primary" id="export-data" type="button">导出全部数据</button>
-      <label class="button button-secondary file-button">导入备份<input id="import-data" type="file" accept="application/json,.json"></label>
-    </div>
-    <p class="form-help">导入会替换当前浏览器中的全部备考数据，导入前会先请求确认。</p>
-    <footer class="dialog-actions"><button class="button button-quiet dialog-close" type="button">完成</button></footer>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
