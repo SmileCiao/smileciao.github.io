@@ -39,17 +39,11 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero hero-welcome" id="top" aria-labelledby="hero-title">
       <div class="hero-copy reveal">
         <p class="eyebrow"><span></span>2027，倒计时进行中</p>
         <h1 id="hero-title">把每一天，<br>如实<span>记下</span>。</h1>
         <p class="hero-intro">不是计划表，是一份手记。记专注、记进度，也记下那些不算好、却还在继续的日子。</p>
-        <div class="dream-school">
-          <span class="dream-label">目标</span>
-          <strong>华东师范大学</strong>
-          <span class="dream-dot" aria-hidden="true"></span>
-          <span>计算机科学与技术</span>
-        </div>
       </div>
 
       <div class="countdown-wrap reveal">
@@ -65,60 +59,32 @@
             <span id="today-text">正在读取日期</span>
             <span id="journey-day">DAY ---</span>
           </div>
-          <a class="button button-primary countdown-action" href="./focus.html">开始今天的专注</a>
         </div>
         <p class="hero-note">高考日期按 <time datetime="2028-06-07">2028 年 6 月 7 日</time> 计算</p>
       </div>
-
-      <div class="hero-quote reveal">
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <p>不必看太远，<br>先把今天做完。</p>
-        <span class="quote-sign">reticentia · 卷首</span>
-      </div>
     </section>
 
-    <section class="workspace home-overview" aria-label="备考总览">
-      <article class="panel overview-panel reveal" aria-labelledby="overview-title">
-        <header class="panel-header">
-          <div>
-            <p class="section-index">01 / TODAY</p>
-            <h2 id="overview-title">今日概览</h2>
-          </div>
-        </header>
-        <div class="focus-summary">
-          <div><span>今日专注</span><strong id="today-minutes">0 <small>分钟</small></strong></div>
-          <div><span>今日次数</span><strong id="today-sessions">0 <small>次</small></strong></div>
-          <p>计时会保存在本机，刷新页面也不会丢失。</p>
-        </div>
-        <div class="overview-links">
-          <a class="button button-primary" href="./focus.html">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></svg>
-            去专注
-          </a>
-          <a class="button button-secondary" href="./journal.html">写日记</a>
-        </div>
-      </article>
-
-      <article class="panel heatmap-panel reveal" aria-labelledby="heatmap-title">
-        <header class="panel-header">
-          <div>
-            <p class="section-index">02 / FOOTPRINT</p>
-            <h2 id="heatmap-title">学习足迹</h2>
-          </div>
-          <span class="panel-aside">近 25 周</span>
-        </header>
-        <div class="heatmap-scroll" tabindex="0" aria-label="学习足迹图，可横向滚动">
-          <div class="heatmap-months" id="heatmap-months" aria-hidden="true"></div>
-          <div class="heatmap-main">
-            <div class="weekday-labels" aria-hidden="true"><span>周一</span><span>周三</span><span>周五</span><span>周日</span></div>
-            <div class="heatmap-grid" id="heatmap-grid" role="img" aria-label="近 25 周每天的学习时长热力图"></div>
-          </div>
-        </div>
-        <div class="heatmap-summary">
-          <p>累计 <strong id="total-minutes">0</strong> 分钟<span></span>已学习 <strong id="total-days">0</strong> 天</p>
-          <div class="heatmap-legend" aria-label="颜色越深表示学习时间越长">少<span data-level="0"></span><span data-level="1"></span><span data-level="2"></span><span data-level="3"></span><span data-level="4"></span>多</div>
-        </div>
-      </article>
+    <section class="portal" aria-label="进入备考">
+      <div class="portal-grid">
+        <a class="portal-card reveal" href="./focus.html">
+          <span class="portal-index">01</span>
+          <h2>专注</h2>
+          <p>计时、补记，记录每一次投入。</p>
+          <span class="portal-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="portal-card reveal" href="./scores.html">
+          <span class="portal-index">02</span>
+          <h2>成绩</h2>
+          <p>记下分数，校准方向。</p>
+          <span class="portal-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="portal-card reveal" href="./journal.html">
+          <span class="portal-index">03</span>
+          <h2>日记</h2>
+          <p>给每一天留一页。</p>
+          <span class="portal-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
     </section>
   </main>
 
