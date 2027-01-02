@@ -128,18 +128,3 @@ body[data-track="finance"] .art-cover .art-title{font-size:clamp(48px,8vw,112px)
 .studio-pnl{padding:.55rem .7rem;background:var(--studio-tint);border-left:2px solid var(--accent)}
 @media(max-width:700px){.art-cover{min-height:330px}.studio-shell{margin-top:2rem}.studio-tools{align-items:stretch}.studio-search{width:100%}.studio-form-actions{grid-column:1}.studio-footnote{flex-direction:column;gap:.25rem}}
 @media(prefers-reduced-motion:reduce){.art-cover svg,.studio-entry,.studio-submit,.studio-progress span{transition:none!important}.art-cover:hover svg,.studio-entry:hover,.studio-submit:hover{transform:none}}
-
-
-/* RETICENTIA / collage artwork: source-image cutouts assembled as an editorial sheet. */
-.art-cover{background-size:cover;background-position:center;background-repeat:no-repeat}
-.art-cover svg{display:none}
-body[data-track="coding"] .art-cover{background-image:url("./assets/collage/coding-collage.webp");color:#101a34}
-body[data-track="psychoanalysis"] .art-cover{background-image:url("./assets/collage/mind-collage.webp");color:#211d21}
-body[data-track="finance"] .art-cover{background-image:url("./assets/collage/finance-collage.webp");color:#21170f}
-body[data-track="coding"] .art-cover:after{background:linear-gradient(90deg,rgba(244,248,255,.84),rgba(244,248,255,.16) 62%,transparent)}
-body[data-track="psychoanalysis"] .art-cover:after{background:linear-gradient(90deg,rgba(250,248,246,.86),rgba(250,248,246,.2) 62%,transparent)}
-body[data-track="finance"] .art-cover:after{background:linear-gradient(90deg,rgba(247,239,222,.86),rgba(247,239,222,.18) 62%,transparent)}
-@media(max-width:600px){
-  .art-cover{background-position:center;background-size:cover;min-height:280px}
-  .art-cover .art-title{max-width:88%;text-shadow:0 1px 12px rgba(255,255,255,.45)}
-}
