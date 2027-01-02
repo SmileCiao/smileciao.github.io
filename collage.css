@@ -1,0 +1,192 @@
+/* RETICENTIA. The sticker files are the supplied, unmodified crop assets.
+   Only geometry (position, size, rotation, clip-path) is applied to the art. */
+body[data-track="coding"] {
+  --bg: #f7f8fc; --surface: #fff; --text: #131b2d;
+  --accent: #2148a6; --accent-hover: #19377f;
+  --line: #d9e0ed; --border: #b9c6df; --studio-tint: #edf2fb;
+  background: var(--bg);
+}
+body[data-track="psychoanalysis"] {
+  --bg: #f8f6f4; --surface: #fff; --text: #2a232a;
+  --accent: #765468; --accent-hover: #5c3d50;
+  --line: #e2d9de; --border: #cfc0c9; --studio-tint: #f3edf1;
+  background: var(--bg);
+}
+body[data-track="finance"] {
+  --bg: #f8f6ef; --surface: #fffefa; --text: #202922;
+  --accent: #315b47; --accent-hover: #234435;
+  --line: #deddd2; --border: #c6c7ba; --studio-tint: #edf0e7;
+  background: var(--bg);
+}
+body[data-page="track"] .brand-seal {
+  border-radius: 0;
+}
+body[data-page="track"] .header-action {
+  border-radius: 0;
+}
+.collage-hero {
+  width: min(calc(100% - 3rem), var(--content));
+  margin: 0 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+}
+.collage-hero .page-head {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 2rem 0 2.15rem;
+}
+.collage-hero .eyebrow {
+  color: var(--accent);
+  font: 600 .7rem/1.5 ui-monospace, Menlo, monospace;
+  letter-spacing: .1em;
+  margin: 0 0 1rem;
+}
+.collage-hero .eyebrow span:first-child {
+  flex: 0 0 1.5rem;
+  background: var(--accent);
+}
+.collage-hero .page-title {
+  font-size: clamp(3.25rem, 6.8vw, 5.7rem);
+  line-height: 1.12;
+  font-weight: 780;
+  letter-spacing: -.065em;
+  margin: 0 0 .9rem;
+}
+body[data-track="psychoanalysis"] .collage-hero .page-title {
+  font-family: "Songti SC", "Noto Serif CJK SC", "STSong", SimSun, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.07em;
+  font-size: clamp(3.05rem, 6vw, 5.1rem);
+}
+body[data-track="finance"] .collage-hero .page-title {
+  font-weight: 850;
+}
+.collage-hero .page-intro {
+  max-width: 26ch;
+  margin: 0;
+  line-height: 1.8;
+  font-size: .98rem;
+  color: var(--muted);
+}
+.collage-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.6rem;
+  row-gap: .7rem;
+  margin-top: 1.55rem;
+}
+.collage-nav a {
+  display: inline-block;
+  padding: .25rem 0;
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: .84rem;
+  font-weight: 650;
+}
+.collage-nav a:hover { color: var(--text); }
+.sticker-board {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  aspect-ratio: 1.54;
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+.sticker {
+  position: absolute;
+  display: block;
+  margin: 0;
+  background: transparent;
+  transform: rotate(var(--rotation, 0deg));
+  transform-origin: center;
+}
+.sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: var(--cut);
+}
+/* Coding: two torn blue slabs; the avian motion study above them. */
+.sticker--architecture {
+  z-index: 1; width: 63%; left: 37%; top: -13%; --rotation: 10deg;
+  --cut: polygon(11% 0, 100% 0, 96% 69%, 83% 65%, 100% 94%, 59% 90%, 57% 76%, 7% 100%, 24% 77%, 0 64%, 16% 48%, 3% 35%, 20% 29%);
+}
+.sticker--fragments {
+  z-index: 2; width: 50%; left: 13%; top: 2%; --rotation: -14deg;
+  --cut: polygon(16% 0, 88% 3%, 99% 22%, 80% 42%, 89% 59%, 64% 63%, 74% 89%, 49% 81%, 20% 98%, 26% 73%, 0 70%, 16% 52%, 3% 17%);
+}
+.sticker--wing {
+  z-index: 3; width: 53%; left: 29%; top: 35%; --rotation: -6deg;
+  --cut: polygon(0 50%, 8% 40%, 14% 9%, 46% 6%, 95% 4%, 99% 43%, 93% 59%, 100% 84%, 83% 86%, 74% 96%, 12% 97%, 17% 73%, 0 69%);
+}
+/* Mind: the sheet of graphite is interrupted by a single botanical specimen. */
+.sticker-board--mind { aspect-ratio: 1.54; }
+.sticker--subject {
+  z-index: 1; width: 51%; left: 12%; top: -8%; --rotation: -8deg;
+  --cut: polygon(20% 0, 84% 0, 90% 9%, 98% 14%, 94% 52%, 100% 69%, 84% 83%, 69% 85%, 64% 96%, 49% 89%, 33% 100%, 23% 88%, 4% 88%, 0 74%, 5% 56%, 1% 30%, 10% 19%);
+}
+.sticker--flora {
+  z-index: 2; width: 58%; left: 46%; top: 24%; --rotation: 8deg;
+  --cut: polygon(35% 0, 66% 0, 79% 17%, 91% 16%, 100% 24%, 100% 56%, 89% 61%, 100% 70%, 93% 84%, 65% 77%, 75% 100%, 45% 100%, 36% 85%, 9% 95%, 0 85%, 16% 70%, 2% 62%, 17% 53%, 29% 49%, 29% 23%);
+}
+/* Finance: angular red shard behind torn paper, hand, eye and geometric shapes. */
+.sticker-board--market { aspect-ratio: 1.54; }
+.sticker--storm {
+  z-index: 1; width: 42%; left: 58%; top: -31%; --rotation: 12deg;
+  --cut: polygon(46% 0, 100% 0, 100% 83%, 76% 71%, 77% 97%, 59% 75%, 46% 84%, 44% 59%, 0 74%, 35% 47%, 14% 42%, 44% 35%, 36% 17%);
+}
+.sticker--shapes {
+  z-index: 2; width: 57%; left: 7%; top: 36%; --rotation: -8deg;
+  --cut: polygon(18% 31%, 38% 31%, 38% 15%, 58% 13%, 64% 8%, 92% 5%, 95% 31%, 100% 67%, 90% 72%, 94% 89%, 76% 92%, 62% 100%, 46% 86%, 32% 87%, 6% 84%, 7% 64%, 18% 62%);
+}
+.sticker--eye {
+  z-index: 3; width: 53%; left: 29%; top: 2%; --rotation: 5deg;
+  --cut: polygon(23% 8%, 79% 0, 100% 0, 88% 19%, 87% 27%, 89% 68%, 82% 72%, 55% 70%, 47% 87%, 29% 94%, 12% 83%, 0 53%, 6% 28%);
+}
+/* Let the artwork establish the theme. Keep the actual work surface clean. */
+body[data-page="track"] .studio-shell {
+  margin-top: 2.2rem;
+  background: var(--surface);
+  box-shadow: none;
+  border-top: 0;
+  border: 1px solid var(--line);
+}
+body[data-page="track"] .studio-shell::before { content: none; }
+body[data-page="track"] .studio-entry,
+body[data-page="track"] .studio-form { box-shadow: none; }
+body[data-page="track"] .studio-form { background: #fff; }
+body[data-page="track"] .studio-entry:hover { box-shadow: none; }
+body[data-page="track"] .track-workspace .panel { border-top: 2px solid var(--accent); }
+@media (max-width: 760px) {
+  .collage-hero {
+    width: min(calc(100% - 2rem), var(--content));
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .collage-hero .page-head { padding: 1.9rem 0 0; }
+  .collage-hero .page-title,
+  body[data-track="psychoanalysis"] .collage-hero .page-title {
+    font-size: clamp(3.1rem, 11vw, 4.7rem);
+  }
+  .collage-hero .page-intro { max-width: 38ch; }
+  .collage-nav { margin-top: 1rem; }
+  .sticker-board {
+    width: min(100%, 520px);
+    justify-self: center;
+    margin: .45rem 0 .5rem;
+  }
+  body[data-page="track"] .studio-shell { margin-top: 1.25rem; }
+}
+@media print {
+  .collage-hero { display: block; }
+  .sticker-board, .collage-nav { display: none; }
+}
