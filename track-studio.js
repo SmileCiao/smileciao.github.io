@@ -54,7 +54,7 @@ if(!e.target.matches(".studio-form"))return;e.preventDefault();
 const values=Object.fromEntries(new FormData(e.target).entries());
 if("progress"in values)values.progress=Math.max(0,Math.min(100,Number(values.progress)||0));
 if("quantity"in values){values.quantity=Number(values.quantity);values.cost=Number(values.cost);values.price=Number(values.price)}
-if(editingId){const index=data[active].findIndex(x=>x.id===editingId);if(index<0)return;data[active][index]=Object.assign({},data[active][index],values,updatedAt:new Date().toISOString());}
+if(editingId){const index=data[active].findIndex(x=>x.id===editingId);if(index<0)return;data[active][index]=Object.assign({},data[active][index],values,{updatedAt:new Date().toISOString()});}
 else data[active].push(Object.assign({id:globalThis.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random(),createdAt:new Date().toISOString()},values));
 if(save()){editingId=null;render();announce("记录已保存。")}
 });
